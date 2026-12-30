@@ -131,3 +131,26 @@ def test_report_and_review_are_offline_and_bound_to_inputs(tmp_path):
 )
 def test_text_only_leaves_printed_values(text, expected):
     assert normalize(text_only(text)) == expected
+
+
+def test_web_report_separates_page_copy_from_run_metadata(tmp_path):
+    out = tmp_path / "site"
+    suite = load_suite(CORE, ["notice"])
+    run = collect(Stub("example"), ["test"], suite, tmp_path / "run")
+    run["environment"] = "Private machine name"
+    scores = render(
+        run,
+        suite,
+        out,
+        navigation={"Documents": "./"},
+        heading="Documents & forms",
+        description='Read "invoice" totals.',
+    )
+    report = (out / "index.html").read_text()
+    assert run["environment"] not in report
+    assert '<h1 id="headline">Documents &amp; forms</h1>' in report
+    assert 'content="Read &quot;invoice&quot; totals."' in report
+    assert "data:font/woff2;base64," in report
+    assert "data:image/svg+xml;base64," in report
+    assert scores == evaluate(run, suite)
+    assert (out / "images/notice.png").read_bytes() == suite["notice"]["png"]

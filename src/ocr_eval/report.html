@@ -3,66 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-<meta name="description" content="Compare OCR results page by page. Inspect the document, exact field matches, transcription errors and blind reviews.">
-<title>OCR Eval · {{TITLE}}</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<meta name="description" content="{{DESCRIPTION}}">
+<meta property="og:title" content="{{TITLE}} | OCR Eval">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<title>{{TITLE}} | OCR Eval</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Cpath d='M6 12V6H12M20 6H26V12M26 20V26H20M12 26H6V20M6 16H26' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <style>
-:root {
-  --ink:#172338; --muted:#51637a; --line:#dbe2ec; --soft:#f3f6fb; --blue:#224ad1;
-  --wash:#edf3ff; --good:#08725b; --bad:#ac361c;
-  font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  color:var(--ink); background:#fff; font-variant-numeric:tabular-nums;
+@font-face{font-family:Geist;src:url("{{FONT}}") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --ink:#131313;--muted:#626262;--line:#dedede;--soft:#f5f5f5;
+  --wash:#f0f0f0;--good:#066c52;--bad:#ac361c;
+  --serif:Georgia,"Times New Roman",serif;
+  font:15px/1.45 Geist,Arial,sans-serif;color:var(--ink);background:#fff;font-variant-numeric:tabular-nums;
 }
 *{box-sizing:border-box}
-body,h1,h2,h3,p,pre{margin:0}
-main,header{width:min(1400px,93%);margin:auto}
-header,.brand,.bar,.inline,.group,.tabs,.row,.labels{display:flex;align-items:center;gap:12px}
+body,h1,h2,h3,p,pre,figure{margin:0}
+main,header{width:min(1440px,94%);margin:auto}
+header,.brand,.bar,.inline,.group,.tabs,.row,.labels,.box,.model,.card,.jump{display:flex;align-items:center;gap:12px}
 header,.bar,.row{justify-content:space-between}
-header{height:76px;border-bottom:1px solid var(--line)}
-h1{font-size:25px;letter-spacing:-1.1px;line-height:1.1}
-h2{font-size:23px;letter-spacing:-.8px;font-weight:680}
-h3{font-size:18px;letter-spacing:-.35px}
-.brand span{margin-left:5px;padding-left:18px;border-left:1px solid var(--line);color:var(--muted)}
-#reports{display:flex;align-items:center;gap:24px;border-bottom:1px solid var(--line)}
-#reports a{color:var(--muted);padding:12px 0 10px;border-bottom:2px solid transparent;text-decoration:none;font-size:14px;font-weight:550}
-#reports a:last-child{margin-left:auto}
-#reports a:hover,#reports a[aria-current]{color:var(--blue);border-color:var(--blue)}
+header{padding:23px 0}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.026em;text-wrap:balance}
+h1{font-size:clamp(45px,5.25vw,80px);line-height:1}
+h2{font-size:32px}
+h3{font-size:18px;letter-spacing:-.45px;line-height:1.2}
+a{color:inherit;text-underline-offset:3px}
 button,select{cursor:pointer;font:inherit;font-weight:550;color:inherit;background:transparent;border:0;padding:0}
-button:focus-visible,select:focus-visible{outline:3px solid #5272ff;outline-offset:2px}
-button:hover{color:var(--blue)}
-button.box, select{font-size:14px;border:1px solid #c8d1de;padding:8px 13px;border-radius:7px;background:white}
-button.box:hover,select:hover{border-color:var(--blue)}
-small,.sub,.labels{font-size:13px;color:var(--muted)}
-.bar{margin:26px 0 14px;flex-wrap:wrap}
-#meta{gap:24px}
-#counts{font-size:14px;color:var(--muted)}
-#ranking{overflow:auto;border:1px solid var(--line);border-radius:11px}
+button,select,a{transition:background-color .15s,color .15s,opacity .15s}
+:focus-visible{outline:3px solid #6251d1;outline-offset:2px}
+button:active{transform:translateY(1px)}
+.brand{font:20px/1 var(--serif);letter-spacing:-.5px;gap:8px;padding:8px 15px 8px 12px;text-decoration:none}
+.brand,#reports,#reports a{border-radius:99px;white-space:nowrap}
+.brand,#reports a[aria-current],#github{background:#0a0a0a;color:white}
+#reports,.box,select{background:#ececec}
+#reports{display:flex;padding:4px}
+#reports a,.box,select{font-size:14px;font-weight:520;padding:8px 14px;text-decoration:none}
+.box,select{border-radius:7px;gap:7px}
+#reports a:hover,.box:hover,select:hover{background:#dedede}
+#reports a[aria-current]:hover,.brand:hover,#github:hover{background:#303030}
+#meta{gap:6px}
+#github img{filter:invert(1)}
+small,.labels,#counts,#warning{font-size:13px;color:var(--muted)}
+.bar{margin:36px 0 16px;flex-wrap:wrap}
+#hero{display:grid;grid-template-columns:44fr 56fr;align-items:center;gap:4%;margin:36px 0 50px}
+#intro p{font-size:clamp(17px,1.32vw,20px);max-width:45ch;line-height:1.5;text-wrap:pretty;letter-spacing:-.02em;margin:21px 0 26px}
+.jump{width:fit-content;gap:9px;font-size:14px}
+.jump svg{background:#eee;border-radius:6px;padding:6px;width:29px;height:29px}
+.jump:hover svg{background:#ddd}
+#accuracy,#ranking,#review{border:1px solid var(--line);border-radius:8px}
+#accuracy{padding:19px 21px 17px;min-width:0}
+#accuracy h2{font-size:26px;display:flex;align-items:center;gap:9px;letter-spacing:-.025em}
+#accuracy h2:before{content:"";width:16px;height:16px;background:#8452fa}
+#accuracy small{display:block;margin-top:6px}
+#format{font-size:13px;padding:6px 10px}
+#plot{position:relative;margin:34px 0 43px 43px}
+.axis{position:absolute;width:100%;height:100%;pointer-events:none}
+.tick{position:absolute;width:100%;border-top:1px dashed #d8d8d8}
+.tick:first-child{border-top:1px solid #c8c8c8}
+.tick span{position:absolute;right:calc(100% + 9px);transform:translateY(-55%);font-size:11px;color:var(--muted)}
+#bars{display:flex;position:relative;align-items:stretch;height:164px}
+.column{position:relative;flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center}
+.fill{position:relative;display:block;width:min(53%,98px);background:var(--color);border-radius:5px 5px 0 0;transition:opacity .16s}
+.value{position:absolute;background:white;line-height:1.25;padding:0 3px;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);font-size:16px;letter-spacing:-.035em;font-weight:650}
+.caption{position:absolute;top:calc(100% + 13px);left:0;width:100%;display:flex;gap:7px;justify-content:center;align-items:center;font-size:14px;letter-spacing:-.02em}
+.caption .custom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logo{height:21px;width:21px;object-fit:contain;flex:none}
+#bars:has(.column:hover) .column:not(:hover) .fill{opacity:.6}
+.column:hover .caption{text-decoration:underline;text-underline-offset:3px}
+#ranking{overflow:auto}
+#counts{font-size:14px}
 #scrollHint{display:block;margin-top:6px;text-align:right}
-table{width:100%;border-spacing:0;text-align:right;white-space:nowrap}
-th,td{padding:13px 20px;border-bottom:1px solid var(--line)}
-th{font-size:13px;font-weight:550;color:var(--muted);background:var(--soft);padding-block:10px}
-th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
-td:first-child,th:first-child{position:sticky;left:0;background:white}
-th:first-child{background:var(--soft)}
+table{width:100%;border-spacing:0;text-align:right;white-space:nowrap;font-size:14px}
+th,td{padding:10px 16px;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:500;color:#515151;background:var(--soft)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0}
+td:first-child{background:white}
+td.model-card,#cards{text-align:left;padding-left:3vw}
 tbody tr{cursor:pointer}
 tr:last-child td{border:0}
-tbody tr:hover td{background:#f8faff}
-tr.active td{background:var(--wash);font-weight:550}
-tr.active td:first-child{box-shadow:inset 3px 0 var(--blue)}
-td:first-child button{display:flex;align-items:center;gap:11px}
-td:first-child button:before{content:"";height:13px;width:13px;background:#fff;border:1px solid #abb9cc;border-radius:50%}
-.active td:first-child button{color:var(--blue)}
-.active td:first-child button:before{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 3px white}
-.meter{display:inline-block;width:clamp(64px,10vw,170px);height:10px;border-radius:3px;background:#dce3ee;margin:0 14px 1px 0;vertical-align:middle;overflow:hidden}
-.meter b{display:block;background:#248173;height:100%;border-radius:3px}
-#review{border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1.12fr);overflow:hidden}
+tbody tr:hover td{background:#f8f8f8}
+tr.active td{background:#f4f4f4}
+tr.active td:first-child{box-shadow:inset 3px 0 var(--ink)}
+.model{text-align:left;line-height:1.3;font-size:15px;font-weight:600}
+.model small{display:block;font-size:12px;margin-top:2px;font-weight:450}
+.model .logo{width:24px;height:24px}
+.card{gap:6px;text-decoration:none;font-size:13px;white-space:nowrap;font-weight:500;width:fit-content}
+.card:hover{text-decoration:underline}
+.column:hover .fill{filter:brightness(.91)}
+.column:focus-visible .caption{text-decoration:underline}
+#list button:hover,#enlarge:hover,.tabs button:hover{color:var(--ink);background:var(--soft)}
+#warning{margin-top:10px;text-wrap:pretty}
+#warning a{color:var(--ink)}
+#documents{scroll-margin:18px}
+#review{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1.12fr);overflow:hidden}
 #list{padding:8px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
 #list button{text-align:left;padding:10px;display:flex;gap:10px;align-items:center;border-radius:7px;font-size:14px;line-height:1.25}
 #list button:hover{background:var(--soft)}
-#list button[aria-pressed=true]{background:var(--wash);color:var(--blue)}
+#list button[aria-pressed=true]{background:var(--wash);box-shadow:inset 3px 0 var(--ink)}
 #list small{display:block;margin-top:4px;font-weight:450;font-size:12px}
 #list img{width:32px;height:40px;object-fit:cover;object-position:top;border-radius:3px;box-shadow:0 1px 3px #25385736}
-#viewer{min-width:0;background:#edf1f6;border-right:1px solid var(--line);padding:24px 24px 30px}
+#viewer{min-width:0;background:#f3f3f3;border-right:1px solid var(--line);padding:24px 24px 30px}
 #viewer p{line-height:1.5;margin:6px 0 22px;color:var(--muted);font-size:14px}
 #viewer .row{gap:8px}
 #zoom{display:block;margin:auto;width:100%;cursor:zoom-in}
@@ -72,14 +112,16 @@ td:first-child button:before{content:"";height:13px;width:13px;background:#fff;b
 #select{min-width:145px;max-width:100%}
 #metric{font-size:14px;margin-top:7px;gap:18px;flex-wrap:wrap;color:var(--muted)}
 #metric b{font-weight:620;color:var(--ink)}
-#judgment{margin-top:19px;padding:13px 16px;background:#f4f7fa;border-radius:7px;font-size:14px}
+#judgment{margin-top:19px;padding:13px 16px;background:var(--soft);border-radius:7px;font-size:14px}
 #judgment p{margin-top:6px;overflow-wrap:anywhere}
 .minor,.major,.bad{color:var(--bad)}
 .complete,.good{color:var(--good)}
 .tabs{gap:21px;border-bottom:1px solid var(--line);margin-top:15px;overflow:auto}
 .tabs button{border-bottom:2px solid transparent;padding:10px 0;font-size:14px;color:var(--muted);white-space:nowrap}
-.tabs button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
-#output{padding-top:18px;font-size:14px}
+.tabs button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+#output{padding-top:18px;font-size:14px;max-height:600px;overflow-y:auto;padding-right:5px}
+#output details{margin-top:10px}
+#output summary{cursor:pointer}
 pre,code{font:14px/1.65 ui-monospace,"SFMono-Regular",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .added,.missing{border-radius:2px;font-weight:650;padding:1px 0}
 .added{background:#ffe0d9;color:#962d1a}
@@ -89,83 +131,176 @@ pre,code{font:14px/1.65 ui-monospace,"SFMono-Regular",Consolas,monospace;white-s
 .field{border-bottom:1px solid var(--line);margin-bottom:12px;padding-bottom:10px}
 .field code{display:block;margin-top:4px}
 #source{margin-top:18px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
-#source summary{cursor:pointer;color:var(--blue);font-weight:600}
-#source a{color:var(--blue)}
+#source summary{cursor:pointer;color:var(--ink);font-weight:600}
+#source a{color:var(--ink)}
 #source p{font-size:13px;margin:9px 0}
-#scoring{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}
-#scoring label{font-size:14px;font-weight:550}
-#scoring select{margin-left:6px}
-#output{max-height:600px;overflow-y:auto;padding-right:5px}
-#warning{margin:12px 0;color:var(--bad)}
+
 footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:20px 0 36px;color:var(--muted);font-size:13px}
-dialog{width:min(650px,95vw);padding:26px;border:0;border-radius:12px;max-height:90dvh;color:inherit}
+dialog{width:min(650px,95vw);padding:26px;border:0;border-radius:8px;max-height:90dvh;color:inherit}
 dialog::backdrop{background:#101d32ab}
 dialog h3{margin:18px 0 5px}
 dialog p{margin:8px 0;overflow-wrap:anywhere}
 dialog .bar{margin-top:0}
+dialog details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+dialog summary{font-weight:550;cursor:pointer}
+#name{display:flex;align-items:center;gap:8px}
+#documents:focus{outline:none}
+#details code{font-size:12px}
 #lightbox{width:fit-content;max-width:97vw;padding:14px}
 #lightbox img{max-width:100%;display:block}
 #lightbox .bar{position:sticky;top:0;background:white;padding-bottom:6px}
 [hidden]{display:none!important}
+@media(max-width:1180px){
+ th,td{padding-inline:11px}
+ td.model-card,#cards{padding-left:16px}
+ .caption{font-size:13px;gap:5px}
+}
 @media(max-width:1120px){
  #review{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  #list{grid-column:1/-1;flex-direction:row;overflow:auto;border:0;border-bottom:1px solid var(--line)}
  #list button{flex:none;max-width:205px}
- th,td{padding-inline:15px}
+ #hero{margin:24px 0 34px}
+ .caption{flex-direction:column}
+ #plot{margin-bottom:62px}
+ #accuracy{padding:16px}
+ #bars{height:135px}
+}
+@media(max-width:960px){
+ header{padding:18px 0;flex-wrap:wrap;gap:14px}
+ #reports{order:1;width:100%}
+ #reports a{text-align:center;flex:1}
+ #hero{grid-template-columns:44fr 56fr}
+ h1{font-size:5.28vw}
+ #intro p{font-size:16px}
+ #format{font-size:12px}
+ #accuracy h2{font-size:23px}
+ #accuracy small{font-size:12px}
+ th,td{padding-inline:10px}
+ .caption{font-size:12px}
+ .bar{margin-top:26px}
 }
 @media(max-width:740px){
- header{height:64px}.brand span,#time{display:none}
- #reports{gap:0;justify-content:space-between}
- #reports a{font-size:clamp(11px,3.3vw,14px)}
- #reports a:last-child{margin-left:0}
- #warning{font-size:13px}
- .meter{display:none}
- h1{font-size:22px}h2{font-size:20px}
- .bar{margin-top:20px;gap:8px}
+ main,header{width:92%}
+ header{padding:16px 0 0;gap:16px}
+ .brand{font-size:18px;padding:8px 11px;gap:6px}
+ .brand svg{width:18px;height:18px}
+ .box,#reports a{font-size:clamp(11px,3.25vw,14px);padding:8px 6px}
+ #reports a:first-child{flex:1.15}
+ #reports a:last-child{flex:.9}
+ #github img{display:none}
+ #hero{display:block;margin:27px 0 0}
+ h1{font-size:clamp(39px,11vw,60px);max-width:15ch}
+ #intro p{margin:12px 0;font-size:16px;line-height:1.4}
+ .jump{font-size:13px;gap:6px}
+ .jump svg{height:24px;width:24px;padding:5px}
+ #accuracy{padding:14px 12px;margin-top:18px}
+ #plot{margin:30px 0 61px 33px}
+ .tick span{font-size:10px;right:calc(100% + 5px)}
+ #bars{height:125px}
+ .fill{width:min(60px,62%)}
+ .caption{top:calc(100% + 10px);line-height:1.2;gap:5px}
+ .caption .size{display:block}
+ .value{font-size:14px}
+ h2{font-size:26px}
+ .bar{margin:26px 0 12px;gap:6px}
+ #counts{font-size:12px}
  #review{display:block}
- #detail,#viewer{padding:17px}
+ #detail,#viewer{padding:16px}
  #viewer{border-right:0}
  #viewer p{margin-bottom:13px}
  #zoom img{max-height:365px}
  #list button{font-size:13px;padding:7px}
  #list img{width:25px;height:34px}
- th,td{padding:11px;font-size:13px}
  .tabs{gap:15px}
  #metric{gap:10px}
- #select{max-width:55%;min-width:0}
- #select,button.box{font-size:13px}
+ #select{max-width:55%;min-width:0;font-size:13px}
  #detail .row{flex-wrap:wrap}
  #judgment .row{gap:3px}
 }
+@media(max-width:1040px){
+ #ranking{overflow:visible}
+ table,tbody{display:block}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px;gap:10px 5px;border-top:1px solid var(--line)}
+ tbody tr:first-child{border:0}
+ tbody tr.active{background:var(--soft);box-shadow:inset 3px 0 var(--ink)}
+ tbody tr:is(:first-child,:last-child){border-radius:7px}
+ td:first-child{grid-column:span 2;position:static}
+ td.model-card{grid-column:3;grid-row:1;align-self:center;padding:0;justify-self:end}
+ td{padding:0;text-align:left;border:0;font-size:13px}
+ tbody tr td:first-child,tbody tr:hover td,tr.active td,tr.active td:first-child{background:transparent;box-shadow:none}
+ td[data-label]:before{content:attr(data-label);display:block;font-size:11px;color:var(--muted)}
+ td.bad{grid-column:1/-1;font-size:12px}
+ .card{gap:4px;font-size:12px}
+ .card .logo{width:17px;height:17px}
+ .model{gap:8px;font-size:14px}
+}
+@media(min-width:741px) and (max-width:1040px){
+ tbody tr{grid-template-columns:minmax(162px,1.65fr) repeat(6,minmax(0,1fr));align-items:center;padding:12px 15px;row-gap:4px}
+ td:first-child{grid-column:1;grid-row:1}
+ td.model-card{grid-column:1;grid-row:2;justify-self:start;padding-left:31px}
+ td[data-label]{grid-row:1/3;text-align:center;font-size:14px}
+ td[data-label]:before{font-size:clamp(11px,1.35vw,13px);margin-bottom:6px}
+ td.bad{grid-column:5/-1;grid-row:1/3;text-align:center;white-space:normal}
+}
+@media(max-width:370px){
+ #reports a{padding-inline:3px}
+ #accuracy h2{font-size:20px;gap:5px}
+ #accuracy h2:before{width:11px;height:11px}
+ #accuracy .row{gap:4px}
+ #format{padding:6px 4px}
+ .card .logo{display:none}
+ .card{font-size:11px}
+ .caption{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">
-    <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#224ad1" stroke-width="3.2" stroke-linecap="round">
+  <a class="brand" id="home" href="./">
+    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
       <path d="M3 10V5Q3 3 5 3H10 M24 3H29Q31 3 31 5V10 M31 24V29Q31 31 29 31H24 M10 31H5Q3 31 3 29V24"/>
-      <path d="M10 11H24 M10 23H20" stroke="#172338"/><path d="M3 17H31"/>
-    </svg>
-    <h1>OCR Eval</h1><span id="environment">Run report</span>
+      <path d="M10 11H24 M10 23H20 M3 17H31"/>
+    </svg>OCR Eval
+  </a>
+  <nav id="reports" aria-label="Benchmarks" hidden></nav>
+  <div id="meta" class="inline">
+    <button class="box" id="info">Methodology</button>
+    <a class="box" id="github" href="https://github.com/Solomon-mithra/ocr-eval">GitHub ↗</a>
   </div>
-  <div id="meta" class="inline"><small id="time"></small><button class="box" id="info">Run details</button></div>
 </header>
 <main>
-  <nav id="reports" aria-label="Benchmark reports" hidden></nav>
-  <div class="bar"><h2>Model comparison</h2><div id="counts"></div></div>
+  <section id="hero" aria-labelledby="headline">
+    <div id="intro">
+      <h1 id="headline">{{TITLE}}</h1>
+      <p>{{DESCRIPTION}}</p>
+      <button class="jump" id="explore">Explore documents
+        <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M10 2v15M3 10l7 7 7-7"/></svg>
+      </button>
+    </div>
+    <figure id="accuracy" aria-labelledby="chartTitle">
+      <div class="row">
+        <h2 id="chartTitle">Field accuracy</h2>
+        <select id="format" aria-label="Scoring" hidden><option value="plain">Text only</option><option value="original">Raw response</option></select>
+      </div>
+      <small id="policy" aria-live="polite"></small>
+      <div id="plot">
+        <div class="axis" aria-hidden="true"></div>
+        <div id="bars"></div>
+      </div>
+    </figure>
+  </section>
+  <div class="bar"><h2 id="comparison">Model comparison</h2><div id="counts"></div></div>
   <div id="ranking">
-    <table aria-label="Model results. Choose a model to inspect its pages.">
-      <thead><tr><th>Model</th><th>Fields matched</th><th>Exact pages</th><th id="judged">Reviewed complete</th><th>Char. error ↓</th><th>Word error ↓</th><th>Median time</th></tr></thead>
+    <table aria-label="Model scores. Select a model to inspect its transcriptions.">
+      <thead><tr><th>Model</th><th>Fields matched</th><th>Exact pages</th><th id="judged">Complete in review</th><th>Char. error ↓</th><th>Word error ↓</th><th>Median time</th><th id="cards">Model card</th></tr></thead>
       <tbody id="results"></tbody>
     </table>
   </div>
-  <small id="scrollHint" hidden>Scroll across for more scores →</small>
-  <div id="scoring" hidden>
-    <label>Scoring <select id="format"><option value="original">Raw response</option><option value="plain">Text only</option></select></label>
-    <small id="policy"></small>
-  </div>
+  <small id="scrollHint" hidden>Scroll for more scores →</small>
   <p id="warning" hidden></p>
-  <div class="bar"><h2>Document review</h2><select id="select" aria-label="Model to review"></select></div>
+  <div class="bar" id="documents" tabindex="-1"><h2>Document review</h2><select id="select" aria-label="Model to review"></select></div>
   <section id="review">
     <nav id="list" aria-label="Choose a document"></nav>
     <div id="viewer">
@@ -184,29 +319,120 @@ dialog .bar{margin-top:0}
       <div id="output" aria-live="polite"></div>
     </div>
   </section>
-  <footer><span>Choose a model and a page to inspect its transcription.</span><button id="method">How scores work</button></footer>
+  <footer><button id="method">How scores work</button><button id="top">Back to top ↑</button></footer>
 </main>
-<dialog id="details"><div class="bar"><h2>Run details</h2><button class="box" onclick="this.closest('dialog').close()">Close</button></div>
-  <p id="setting"></p>
-  <h3>How scores work</h3>
-  <p>Exact pages match after Unicode NFC and whitespace normalization. Case, punctuation, order and markup count. Character and word error rates average page-level edit distances divided by reference lengths. Insertions can push rates above 100%.</p>
-  <p>The optional text-only view removes HTML table tags, Markdown table separators and paired bold markers. It cannot reconstruct empty cells or prove correct row associations. The Output tab always shows the raw response. Visual judgments use the original response in both views.</p>
-  <p>Fields count matching reference spans anywhere on a page. A match alone cannot verify placement. Token recall and precision ignore word order and count repeated words separately.</p>
-  <p>Latency is the median wall time per request, including model loading. Failed requests count as zero field hits and zero complete pages. Error rates and time are withheld for models with failed requests. Length-limited answers count as returned.</p>
-  <p id="rubric"></p><div id="models"></div>
+<dialog id="details" aria-labelledby="methodTitle">
+  <div class="bar"><h2 id="methodTitle">Methodology</h2><button class="box" onclick="this.closest('dialog').close()">Close</button></div>
+  <h3>Field accuracy</h3>
+  <p>Each document has a set of verified values, such as dates, totals and section numbers. Field accuracy is the share of these values that appear exactly in the transcription. A value can match even in the wrong column.</p>
+  <p id="scoring">Text only removes common HTML table tags, Markdown table separators and paired bold markers before scoring. Raw response includes the formatting. Both views keep the original output and review.</p>
+  <h3>Page accuracy</h3>
+  <p>Exact pages match the reference after Unicode and whitespace normalization. Capitalization, punctuation and reading order count.</p>
+  <p id="rubric"></p>
+  <h3>Errors and timing</h3>
+  <p>Character and word error rates measure how many edits it takes to turn the reference into the transcription, divided by the length of the reference. The table averages rates across pages. Extra text can push a rate above 100%.</p>
+  <p>Median time includes model loading. Failed pages earn zero matches. A model with any failed page has no average error rates or median time. Partial responses count as returned.</p>
+  <details><summary>Model settings and prompts</summary><p id="setting"></p><div id="models"></div></details>
 </dialog>
 <dialog id="lightbox"><div class="bar"><h3 id="zoomTitle"></h3><button class="box" onclick="this.closest('dialog').close()">Close</button></div><img id="large" alt=""></dialog>
+<template id="licenses">{{LICENSES}}</template>
 <script type="application/json" id="data">{{DATA}}</script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
 const data = JSON.parse($("data").textContent);
 const names = Object.keys(data.models);
-$("environment").textContent = data.environment || "Run report";
+
 const strict = {summary:data.summary, rows:data.rows};
 const pages = data.cases;
-const labels = {"glm-ocr:latest":"GLM-OCR","qwen3-vl:2b-instruct":"Qwen3-VL 2B","gemma3:4b":"Gemma 3 4B"};
-const nameOf = id => Object.hasOwn(labels,id) ? labels[id] : id;
+const models = new Map([
+  ["glm-ocr:latest", {label:"GLM-OCR",size:"0.9B",company:"Z.ai",logo:"zai",color:"#222222",card:"zai-org/GLM-OCR"}],
+  ["qwen3-vl:2b-instruct", {label:"Qwen3-VL",size:"2B",company:"Alibaba",logo:"alibaba-color",color:"#ff701d",card:"Qwen/Qwen3-VL-2B-Instruct"}],
+  ["gemma3:4b", {label:"Gemma 3",size:"4B",company:"Google",logo:"google-color",color:"#177cf6",card:"google/gemma-3-4b-it"}],
+]);
+const nameOf = id => {
+  const item = models.get(id);
+  return item ? item.label + " " + item.size : id;
+};
+const hasCards = names.some(id => models.has(id));
+const gb = id => (data.models[id].bytes/1e9).toFixed(2) + " GB";
+function logo(parent, key) {
+  const img = add(parent,"img",undefined,"logo");
+  img.alt = "";
+  img.src = data.logos[key];
+  parent.prepend(img);
+}
+function explore() {
+  $("documents").focus({preventScroll:true});
+  $("documents").scrollIntoView();
+}
+function inspect(name) {
+  choose(name);
+  explore();
+}
+$("explore").onclick = explore;
+$("top").onclick = () => { $("home").focus(); window.scrollTo(0,0); };
+logo($("github"),"github");
+if (!data.navigation) $("home").removeAttribute("href");
+$("cards").hidden = !hasCards;
+const axis = document.querySelector(".axis");
+for (const tick of [0,25,50,75,100]) {
+  const line = add(axis,"div",undefined,"tick");
+  line.style.bottom = tick + "%";
+  add(line,"span",tick + "%");
+}
+function drawBar(name, entry) {
+  const item = models.get(name);
+  const value = 100 * entry.fields / entry.field_count;
+  const percent = value.toFixed(1) + "%";
+  const bar = add($("bars"),"button",undefined,"column");
+  bar.title = "Review " + nameOf(name) + " · " + entry.fields + " of " + entry.field_count + " fields matched";
+  bar.setAttribute("aria-label", bar.title + " (" + percent + ")");
+  bar.onclick = () => inspect(name);
+  const fill = add(bar,"span",undefined,"fill");
+  fill.style.height = value + "%";
+  fill.style.setProperty("--color",item?.color || "#7658c8");
+  add(fill,"span",percent,"value");
+  const caption = add(bar,"span",undefined,"caption");
+  if (item) logo(caption,item.logo);
+  const label = add(caption,"span",item?.label || name);
+  if (!item) label.className = "custom";
+  if (item) add(label,"span"," " + item.size,"size");
+}
+function addResult(name, entry) {
+  const item = models.get(name);
+  const tr = add($("results"),"tr");
+  const button = add(add(tr,"td"),"button",undefined,"model");
+  button.title = "Review " + nameOf(name);
+  if (item) logo(button,item.logo);
+  const label = add(button,"span",nameOf(name));
+  add(label,"small",(item?.company || data.models[name].parameters) + " · " + gb(name));
+  tr.onclick = event => { if (!event.target.closest("a")) inspect(name); };
+  function scoreCell(label, value) {
+    add(tr,"td",value).dataset.label = label;
+  }
+  scoreCell("Fields",entry.fields + " / " + entry.field_count);
+  scoreCell("Exact pages",count(entry.exact));
+  if (data.reviewer) scoreCell("Complete",count(entry.verdicts.complete));
+  if (entry.failed) {
+    const cell = add(tr,"td",entry.failed + (entry.failed === 1 ? " failed page" : " failed pages") + " · averages unavailable","bad");
+    cell.colSpan = 3;
+  } else {
+    scoreCell("Char. error",pct(entry.cer));
+    scoreCell("Word error",pct(entry.wer));
+    scoreCell("Median time",entry.median_seconds.toFixed(1) + " s");
+  }
+  if (hasCards) {
+    const cell = add(tr,"td",undefined,"model-card");
+    if (!item) return;
+    const link = add(cell,"a","Hugging Face ↗","card");
+    logo(link,"huggingface-color");
+    link.href = "https://huggingface.co/" + item.card;
+    link.setAttribute("aria-label",nameOf(name) + " on Hugging Face");
+    link.target = "_blank";
+    link.rel = "noreferrer noopener";
+  }
+}
 const pct = x => (100*x).toFixed(2) + "%";
 const count = n => n + " / " + pages.length;
 const hits = r => Object.values(r.fields).filter(Boolean).length;
@@ -230,7 +456,7 @@ if (data.navigation) {
     link.href = href;
     if (href === "./") link.setAttribute("aria-current","page");
   }
-  if (data.text_only) $("format").value = "plain";
+  $("home").href = Object.values(data.navigation)[0];
   page = pages.find(p => p.id === "photo-cameron") || page;
   function readLink() {
     const [caseId, modelId] = location.hash.slice(1).split("/");
@@ -238,65 +464,74 @@ if (data.navigation) {
     if (names.includes(modelId)) model = modelId;
   }
   readLink();
-  window.addEventListener("hashchange", () => { readLink(); choose(model); });
+  window.addEventListener("hashchange", () => { readLink(); inspect(model); });
 }
 function choose(name) {
   model = name;
   $("select").value = name;
   render();
 }
+const fieldCount = data.summary[names[0]].field_count;
+if (names.length === 1) {
+  $("comparison").textContent = "Model results";
+  $("select").hidden = true;
+}
 $("counts").textContent = names.length + (names.length === 1 ? " model" : " models") +
   "  ·  " + pages.length + (pages.length === 1 ? " page" : " pages") +
-  "  ·  " + pages.reduce((n,p) => n + Object.keys(p.fields).length,0) + " fields";
-$("time").textContent = new Date(data.started).toLocaleString("en-GB", {dateStyle:"medium", timeStyle:"short", timeZone:"UTC"}) + " UTC";
+  "  ·  " + fieldCount + (fieldCount === 1 ? " field" : " fields");
 $("judged").hidden = !data.reviewer;
-$("scoring").hidden = !data.text_only;
+$("format").hidden = $("scoring").hidden = !data.text_only;
+if (!data.navigation || !data.text_only) $("format").value = "original";
 function showScores() {
-const plain = $("format").value === "plain";
-const scores = plain ? data.text_only : strict;
-rows = new Map(scores.rows.map(r => [JSON.stringify([r.model,r.case]),r]));
-$("policy").textContent = plain
-  ? "Ignores common table and bold markup. Visual reviews still use the original output."
-  : "Includes HTML and Markdown. Switch to Text only to check the effect of formatting.";
-$("results").replaceChildren();
-const warnings = [];
-for (const name of names) {
-  const entry = scores.summary[name];
-  const tr = add($("results"),"tr");
-  const button = add(add(tr,"td"),"button",nameOf(name));
-  button.title = name;
-  tr.onclick = () => choose(name);
-  const td = add(tr,"td");
-  add(add(td,"span",undefined,"meter"),"b").style.width = (100*entry.fields/entry.field_count) + "%";
-  add(td,"span",entry.fields + " / " + entry.field_count);
-  add(tr,"td",count(entry.exact));
-  if (data.reviewer) add(tr,"td",count(entry.verdicts.complete));
-  const issues = [];
-  if (entry.truncated) issues.push("hit the output limit on " + entry.truncated + (entry.truncated === 1 ? " page" : " pages"));
-  if (entry.failed) {
-    const cell = add(tr,"td",entry.failed + " failed · averages withheld","bad");
-    cell.colSpan = 3;
-    const retried = data.previous_failures?.some(r => r.model === name);
-    issues.push("failed on " + entry.failed + (entry.failed === 1 ? " page" : " pages") + (retried ? " after a retry" : ""));
-  } else {
-    add(tr,"td",pct(entry.cer));
-    add(tr,"td",pct(entry.wer));
-    add(tr,"td",entry.median_seconds.toFixed(1) + " s");
+  const plain = $("format").value === "plain";
+  const scores = plain ? data.text_only : strict;
+  rows = new Map(scores.rows.map(r => [JSON.stringify([r.model,r.case]),r]));
+  $("policy").textContent = "Exact matches across " + fieldCount + (fieldCount === 1 ? " field" : " fields") + " · Higher is better";
+  $("format").title = plain ? "Ignore table markup and bold markers" : "Include all formatting";
+  $("results").replaceChildren();
+  $("bars").replaceChildren();
+  for (const name of names) {
+    drawBar(name,scores.summary[name]);
+    addResult(name,scores.summary[name]);
   }
-  if (issues.length) warnings.push(nameOf(name) + " " + issues.join(" and ") + ".");
+  render(false);
 }
-if (Object.values(scores.summary).some(s => s.failed)) warnings.push("Failed pages score zero.");
-$("warning").hidden = !warnings.length;
-$("warning").textContent = warnings.join(" ");
-render();
+const warning = $("warning");
+let previousModel;
+for (const row of data.rows) {
+  if (!row.error && !row.truncated) continue;
+  const doc = pages.find(p => p.id === row.case);
+  if (previousModel !== row.model) {
+    if (previousModel) add(warning,"br");
+    add(warning,"strong",nameOf(row.model));
+    previousModel = row.model;
+  }
+  warning.append(" · ");
+  const link = add(warning,"a",doc.title);
+  link.href = "#" + row.case + "/" + row.model;
+  link.onclick = event => {
+    event.preventDefault();
+    page = doc;
+    inspect(row.model);
+  };
+  const retried = data.previous_failures?.some(r => r.model === row.model && r.case === row.case);
+  if (row.error) warning.append((retried ? " failed after a retry" : " failed") + " (zero matches)");
+  else warning.append(" hit the output limit");
 }
+warning.hidden = !warning.childNodes.length;
 $("format").onchange = showScores;
 for (const name of names) {
   const config = data.models[name];
   add($("select"),"option",nameOf(name)).value = name;
   const info = $("models");
-  add(info,"h3",name);
-  add(info,"p",config.parameters + " · " + config.quantization + " · " + (config.bytes/1e9).toFixed(2) + " GB");
+  add(info,"h3",nameOf(name));
+  if (models.has(name)) {
+    const link = add(info,"a",name + " on Ollama ↗");
+    link.href = "https://ollama.com/library/" + name;
+    link.target = "_blank";
+    link.rel = "noreferrer noopener";
+  }
+  add(info,"p",config.parameters + " · " + config.quantization + " · " + gb(name));
   add(info,"code",config.digest);
   add(info,"p",config.prompt);
   if (data.reviewer) {
@@ -308,7 +543,8 @@ for (const name of names) {
 }
 $("select").value = model;
 $("select").onchange = event => choose(event.target.value);
-$("setting").textContent = (data.environment ? data.environment + " · " : "") + "Ollama " + data.ollama + " · " + $("time").textContent +
+const date = new Date(data.started).toLocaleDateString("en-GB",{dateStyle:"medium",timeZone:"UTC"});
+$("setting").textContent = "Ollama " + data.ollama + " · " + date +
   " · Temperature " + data.options.temperature + " · Seed " + data.options.seed +
   " · Context " + data.options.num_ctx + " · Output limit " + data.options.num_predict;
 if (data.options.repeat_penalty) $("setting").append(" · Repeat penalty " + data.options.repeat_penalty);
@@ -341,7 +577,14 @@ function renderOutput(r) {
   if (mode === "reference") {
     add(output,"pre",page.reference);
   } else if (r.error) {
-    add(output,"p",r.error,"bad");
+    if (r.error.includes("token repeat limit")) {
+      add(output,"p","The model repeated the same tokens until generation stopped. No transcription was returned.");
+      const details = add(output,"details");
+      add(details,"summary","Error details");
+      add(details,"code",r.error,"bad");
+    } else {
+      add(output,"p",r.error,"bad");
+    }
   } else if (mode === "fields") {
     for (const [label, value] of Object.entries(page.fields)) {
       const div = add(output,"div",undefined,"field");
@@ -376,8 +619,8 @@ function fitLayout() {
   }
 }
 window.addEventListener("resize",fitLayout);
-function render() {
-  if (data.navigation && location.protocol !== "file:") {
+function render(updateLink = true) {
+  if (updateLink && data.navigation && location.protocol !== "file:") {
     history.replaceState(null, "", "#" + page.id + "/" + model);
   }
   Array.from($("results").children).forEach((tr,i) => {
@@ -405,6 +648,7 @@ function render() {
   if (!$("external").hidden) $("external").href = page.source;
   const r = lookup(page.id);
   $("name").textContent = nameOf(model);
+  if (models.has(model)) logo($("name"),models.get(model).logo);
   $("latency").textContent = r.error ? "Failed" : r.seconds.toFixed(1) + " s" + (r.truncated ? " · Output limit" : "");
   $("metric").replaceChildren();
   $("metric").removeAttribute("title");
@@ -427,7 +671,12 @@ function render() {
   }
   renderOutput(r);
 }
+const linkedPage = data.navigation && location.hash.slice(1).split("/")[0] === page.id;
 showScores();
+document.fonts.ready.then(() => {
+  fitLayout();
+  if (linkedPage) explore();
+});
 </script>
 </body>
 </html>

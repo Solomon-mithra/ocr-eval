@@ -12,6 +12,12 @@ from .benchmark import save
 from .metrics import normalize, score, text_only
 from .review import candidate
 
+ASSETS = Path(__file__).with_name("assets")
+
+
+def embed(path: Path, media_type: str) -> str:
+    return f"data:{media_type};base64," + base64.b64encode(path.read_bytes()).decode()
+
 
 def evaluate(
     run: dict, suite: dict, reviews: dict | None = None, *, strip_markup: bool = False
@@ -81,6 +87,8 @@ def render(
     reviews: dict | None = None,
     *,
     navigation: dict[str, str] | None = None,
+    heading: str = "OCR model comparison",
+    description: str = "Compare document transcriptions with the reference text, field by field and page by page.",
 ) -> dict:
     """Embed images offline or write separate PNGs for linked web reports."""
     scores = evaluate(run, suite, reviews)
@@ -109,7 +117,11 @@ def render(
             )
         pages.append({**page, "png": src})
     payload = {**run, **scores, "cases": pages, "rows": with_diffs(scores, False)}
+    payload.pop("environment", None)
     payload["navigation"] = navigation
+    payload["logos"] = {
+        logo.stem: embed(logo, "image/svg+xml") for logo in sorted(ASSETS.glob("*.svg"))
+    }
     if any(
         "text" in row and normalize(row["text"]) != normalize(text_only(row["text"]))
         for row in run["rows"]
@@ -119,10 +131,16 @@ def render(
         payload["text_only"] = {**plain, "rows": with_diffs(plain, True)}
     encoded = json.dumps(payload, ensure_ascii=False).replace("<", r"\u003c")
     template = Path(__file__).with_name("report.html").read_text(encoding="utf-8")
-    title = escape(run.get("environment") or "Run report")
+    licenses = "\n".join(
+        path.read_text(encoding="utf-8") for path in sorted(ASSETS.glob("*.txt"))
+    )
     report = out / ("index.html" if navigation else "report.html")
     report.write_text(
-        template.replace("{{TITLE}}", title).replace("{{DATA}}", encoded),
+        template.replace("{{TITLE}}", escape(heading))
+        .replace("{{DESCRIPTION}}", escape(description))
+        .replace("{{FONT}}", embed(ASSETS / "geist-latin.woff2", "font/woff2"))
+        .replace("{{LICENSES}}", escape(licenses))
+        .replace("{{DATA}}", encoded),
         encoding="utf-8",
     )
     save(out / "scores.json", scores)
