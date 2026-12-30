@@ -1,0 +1,604 @@
+{
+  "reviewer": "Astra 6.3 High",
+  "summary": {
+    "glm-ocr:latest": {
+      "succeeded": 8,
+      "failed": 0,
+      "fields": 40,
+      "field_count": 45,
+      "exact": 4,
+      "truncated": 0,
+      "cer": 0.02596249391909074,
+      "wer": 0.04635136475879707,
+      "precision": 0.9725063938618925,
+      "recall": 0.9536486352412029,
+      "median_seconds": 13.21925,
+      "verdicts": {
+        "complete": 4,
+        "minor": 1,
+        "major": 3
+      }
+    },
+    "qwen3-vl:2b-instruct": {
+      "succeeded": 8,
+      "failed": 0,
+      "fields": 40,
+      "field_count": 45,
+      "exact": 4,
+      "truncated": 0,
+      "cer": 0.054115832064028,
+      "wer": 0.07120370793244835,
+      "precision": 0.9779411764705882,
+      "recall": 0.9545036764705882,
+      "median_seconds": 16.70365,
+      "verdicts": {
+        "complete": 5,
+        "minor": 0,
+        "major": 3
+      }
+    },
+    "gemma3:4b": {
+      "succeeded": 8,
+      "failed": 0,
+      "fields": 37,
+      "field_count": 45,
+      "exact": 3,
+      "truncated": 0,
+      "cer": 0.1128946907907576,
+      "wer": 0.13627496996070063,
+      "precision": 0.9740764421710714,
+      "recall": 0.9730082262790174,
+      "median_seconds": 43.55245,
+      "verdicts": {
+        "complete": 3,
+        "minor": 0,
+        "major": 5
+      }
+    }
+  },
+  "rows": [
+    {
+      "case": "notice",
+      "model": "glm-ocr:latest",
+      "cer": 0.0,
+      "wer": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": true,
+      "fields": {
+        "Archive": true,
+        "Reopening": true,
+        "Entrance": true,
+        "Pickup": true,
+        "Notice number": true
+      },
+      "seconds": 15.7272,
+      "truncated": false,
+      "review": {
+        "verdict": "complete",
+        "note": "Preserves both dates, the 9 am reopening, the map instructions and Notice BS-284."
+      }
+    },
+    {
+      "case": "receipt",
+      "model": "glm-ocr:latest",
+      "cer": 0.0,
+      "wer": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": true,
+      "fields": {
+        "Oil": true,
+        "Credit": true,
+        "Tax": true,
+        "Total": true,
+        "Change": true
+      },
+      "seconds": 14.8854,
+      "truncated": false,
+      "review": {
+        "verdict": "complete",
+        "note": "Keeps all item amounts, BOTTLE CREDIT -0.50, TAX 6.25% 2.02 and TOTAL $34.34."
+      }
+    },
+    {
+      "case": "invoice",
+      "model": "glm-ocr:latest",
+      "cer": 0.0,
+      "wer": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": true,
+      "fields": {
+        "Invoice": true,
+        "Guides": true,
+        "Inserts": true,
+        "Binding": true,
+        "Deposit": true,
+        "Balance": true
+      },
+      "seconds": 16.781,
+      "truncated": false,
+      "review": {
+        "verdict": "complete",
+        "note": "Keeps all six codes and amounts aligned, including M-604 at 236.80 and M-640 at 154.70, plus the signed deposit."
+      }
+    },
+    {
+      "case": "columns",
+      "model": "glm-ocr:latest",
+      "cer": 0.14583333333333334,
+      "wer": 0.125,
+      "precision": 1.0,
+      "recall": 0.875,
+      "exact": false,
+      "fields": {
+        "Series": false,
+        "Location": true,
+        "Time": true,
+        "Column break": true,
+        "Weather": true,
+        "Closing": true
+      },
+      "seconds": 11.5531,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Omits OBSERVATORY LETTERS, AUTUMN 2026, The sound of rain and its subtitle."
+      }
+    },
+    {
+      "case": "menu",
+      "model": "glm-ocr:latest",
+      "cer": 0.0,
+      "wer": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": true,
+      "fields": {
+        "Restaurant": true,
+        "Starter": true,
+        "Fish": true,
+        "Sauce": true,
+        "Dessert": true,
+        "Coffee": true
+      },
+      "seconds": 11.2431,
+      "truncated": false,
+      "review": {
+        "verdict": "complete",
+        "note": "Matches Café Églantine and all five entries, including Sautéed plaice at €21.75 and its Béarnaise sauce."
+      }
+    },
+    {
+      "case": "inventory",
+      "model": "glm-ocr:latest",
+      "cer": 0.02142857142857143,
+      "wer": 0.17647058823529413,
+      "precision": 0.8235294117647058,
+      "recall": 0.8235294117647058,
+      "exact": false,
+      "fields": {
+        "Asset": false,
+        "Serial": false,
+        "Firmware": true,
+        "Gauge": false,
+        "Seal": true
+      },
+      "seconds": 7.9903,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Reads asset segment 10O8 as 1008, serial prefix 0OI1 as 00I1 and gauge segment O1 as 01."
+      }
+    },
+    {
+      "case": "terms",
+      "model": "glm-ocr:latest",
+      "cer": 0.0319634703196347,
+      "wer": 0.02586206896551724,
+      "precision": 1.0,
+      "recall": 0.9741379310344828,
+      "exact": false,
+      "fields": {
+        "Booking": true,
+        "Deposit": true,
+        "Key cost": true,
+        "Grace period": true,
+        "Daily limit": true,
+        "Dispute": true
+      },
+      "seconds": 15.3114,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Omits the studio name LAUREL COURT STUDIOS above the agreement title."
+      }
+    },
+    {
+      "case": "parcel",
+      "model": "glm-ocr:latest",
+      "cer": 0.00847457627118644,
+      "wer": 0.043478260869565216,
+      "precision": 0.9565217391304348,
+      "recall": 0.9565217391304348,
+      "exact": false,
+      "fields": {
+        "Depot": true,
+        "Destination": true,
+        "Route": true,
+        "Box": false,
+        "Weight": true,
+        "Tracking": true
+      },
+      "seconds": 9.8002,
+      "truncated": false,
+      "review": {
+        "verdict": "minor",
+        "note": "Reads “BOX 2 OF 5” as “BOX 2 0F 5”. The box count, route, weight and tracking ID remain clear."
+      }
+    },
+    {
+      "case": "notice",
+      "model": "qwen3-vl:2b-instruct",
+      "cer": 0.0,
+      "wer": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": true,
+      "fields": {
+        "Archive": true,
+        "Reopening": true,
+        "Entrance": true,
+        "Pickup": true,
+        "Notice number": true
+      },
+      "seconds": 18.9283,
+      "truncated": false,
+      "review": {
+        "verdict": "complete",
+        "note": "Keeps the garden entrance, desk four, reader card, slip and BS-284 in order."
+      }
+    },
+    {
+      "case": "receipt",
+      "model": "qwen3-vl:2b-instruct",
+      "cer": 0.0,
+      "wer": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": true,
+      "fields": {
+        "Oil": true,
+        "Credit": true,
+        "Tax": true,
+        "Total": true,
+        "Change": true
+      },
+      "seconds": 17.6347,
+      "truncated": false,
+      "review": {
+        "verdict": "complete",
+        "note": "Matches each receipt row, including OLIVE OIL 18.80, BOTTLE CREDIT -0.50 and CHANGE 5.66."
+      }
+    },
+    {
+      "case": "invoice",
+      "model": "qwen3-vl:2b-instruct",
+      "cer": 0.052770448548812667,
+      "wer": 0.031746031746031744,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": false,
+      "fields": {
+        "Invoice": true,
+        "Guides": true,
+        "Inserts": true,
+        "Binding": true,
+        "Deposit": true,
+        "Balance": true
+      },
+      "seconds": 19.6854,
+      "truncated": false,
+      "review": {
+        "verdict": "complete",
+        "note": "Reads the two header blocks by column. Moss Hall and MH-7206 stay together, as do INV-06182 and 26 May 2026. All rows match."
+      }
+    },
+    {
+      "case": "columns",
+      "model": "qwen3-vl:2b-instruct",
+      "cer": 0.1892361111111111,
+      "wer": 0.1875,
+      "precision": 1.0,
+      "recall": 0.8125,
+      "exact": false,
+      "fields": {
+        "Series": true,
+        "Location": true,
+        "Time": false,
+        "Column break": false,
+        "Weather": true,
+        "Closing": true
+      },
+      "seconds": 15.7726,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Skips the left column from “The first drops fell at 6:17.” through “tapping came from the”, leaving “trees.” stranded."
+      }
+    },
+    {
+      "case": "menu",
+      "model": "qwen3-vl:2b-instruct",
+      "cer": 0.0,
+      "wer": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": true,
+      "fields": {
+        "Restaurant": true,
+        "Starter": true,
+        "Fish": true,
+        "Sauce": true,
+        "Dessert": true,
+        "Coffee": true
+      },
+      "seconds": 14.5891,
+      "truncated": false,
+      "review": {
+        "verdict": "complete",
+        "note": "Keeps all five prices with their dishes and descriptions, including Crème brûlée at €6.80."
+      }
+    },
+    {
+      "case": "inventory",
+      "model": "qwen3-vl:2b-instruct",
+      "cer": 0.02142857142857143,
+      "wer": 0.17647058823529413,
+      "precision": 0.8235294117647058,
+      "recall": 0.8235294117647058,
+      "exact": false,
+      "fields": {
+        "Asset": false,
+        "Serial": false,
+        "Firmware": true,
+        "Gauge": false,
+        "Seal": true
+      },
+      "seconds": 15.6695,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Substitutes zero for the letter O in TI-10O8-B85S, 0OI1-5SZ2-G6Q9 and L0-O1-I7-01."
+      }
+    },
+    {
+      "case": "terms",
+      "model": "qwen3-vl:2b-instruct",
+      "cer": 0.0,
+      "wer": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": true,
+      "fields": {
+        "Booking": true,
+        "Deposit": true,
+        "Key cost": true,
+        "Grace period": true,
+        "Daily limit": true,
+        "Dispute": true
+      },
+      "seconds": 21.8596,
+      "truncated": false,
+      "review": {
+        "verdict": "complete",
+        "note": "Retains LC-9024, both footnote links, the £113.70 daily cap, clause 4(b) and Revision 3.2."
+      }
+    },
+    {
+      "case": "parcel",
+      "model": "qwen3-vl:2b-instruct",
+      "cer": 0.1694915254237288,
+      "wer": 0.17391304347826086,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": false,
+      "fields": {
+        "Depot": true,
+        "Destination": true,
+        "Route": true,
+        "Box": true,
+        "Weight": true,
+        "Tracking": true
+      },
+      "seconds": 13.6932,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Moves the route block below BOX 2 OF 5 and 12.60 KG, then reverses ROUTE and K24."
+      }
+    },
+    {
+      "case": "notice",
+      "model": "gemma3:4b",
+      "cer": 0.0,
+      "wer": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": true,
+      "fields": {
+        "Archive": true,
+        "Reopening": true,
+        "Entrance": true,
+        "Pickup": true,
+        "Notice number": true
+      },
+      "seconds": 42.9441,
+      "truncated": false,
+      "review": {
+        "verdict": "complete",
+        "note": "Reflows the paragraphs while retaining Monday, 20 April at 9 am and Notice BS-284."
+      }
+    },
+    {
+      "case": "receipt",
+      "model": "gemma3:4b",
+      "cer": 0.10471204188481675,
+      "wer": 0.13513513513513514,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": false,
+      "fields": {
+        "Oil": false,
+        "Credit": false,
+        "Tax": false,
+        "Total": true,
+        "Change": true
+      },
+      "seconds": 35.3876,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Pairs SUBTOTAL with the tax amount 2.02 and leaves the actual subtotal 32.32 above the label."
+      }
+    },
+    {
+      "case": "invoice",
+      "model": "gemma3:4b",
+      "cer": 0.0,
+      "wer": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": true,
+      "fields": {
+        "Invoice": true,
+        "Guides": true,
+        "Inserts": true,
+        "Binding": true,
+        "Deposit": true,
+        "Balance": true
+      },
+      "seconds": 53.4937,
+      "truncated": false,
+      "review": {
+        "verdict": "complete",
+        "note": "Retains INV-06182, MH-7206, all six line items, the -400.00 deposit and USD 1,452.00 balance."
+      }
+    },
+    {
+      "case": "columns",
+      "model": "gemma3:4b",
+      "cer": 0.0,
+      "wer": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": true,
+      "fields": {
+        "Series": true,
+        "Location": true,
+        "Time": true,
+        "Column break": true,
+        "Weather": true,
+        "Closing": true
+      },
+      "seconds": 50.1216,
+      "truncated": false,
+      "review": {
+        "verdict": "complete",
+        "note": "Preserves 6:17 and continues “tapping came from the trees” across columns. The footer reads VALLEY SERIES / 08."
+      }
+    },
+    {
+      "case": "menu",
+      "model": "gemma3:4b",
+      "cer": 0.0034602076124567475,
+      "wer": 0.022222222222222223,
+      "precision": 0.9777777777777777,
+      "recall": 0.9777777777777777,
+      "exact": false,
+      "fields": {
+        "Restaurant": true,
+        "Starter": true,
+        "Fish": false,
+        "Sauce": true,
+        "Dessert": true,
+        "Coffee": true
+      },
+      "seconds": 35.8312,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Changes the fish name in the €21.75 dish from “Sautéed plaice” to “Sautéed plaise”."
+      }
+    },
+    {
+      "case": "inventory",
+      "model": "gemma3:4b",
+      "cer": 0.02857142857142857,
+      "wer": 0.17647058823529413,
+      "precision": 0.8235294117647058,
+      "recall": 0.8235294117647058,
+      "exact": false,
+      "fields": {
+        "Asset": false,
+        "Serial": false,
+        "Firmware": true,
+        "Gauge": false,
+        "Seal": true
+      },
+      "seconds": 29.0957,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Changes serial 0OI1-5SZ2-G6Q9 to 00I1-5SZ2-G609 and replaces O with zero in the asset ID and gauge."
+      }
+    },
+    {
+      "case": "terms",
+      "model": "gemma3:4b",
+      "cer": 0.0121765601217656,
+      "wer": 0.017241379310344827,
+      "precision": 0.991304347826087,
+      "recall": 0.9827586206896551,
+      "exact": false,
+      "fields": {
+        "Booking": true,
+        "Deposit": true,
+        "Key cost": true,
+        "Grace period": true,
+        "Daily limit": false,
+        "Dispute": true
+      },
+      "seconds": 96.2193,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Reduces the daily cap from £113.70 to £13.70 and drops “within” before “7 working days”."
+      }
+    },
+    {
+      "case": "parcel",
+      "model": "gemma3:4b",
+      "cer": 0.7542372881355932,
+      "wer": 0.7391304347826086,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": false,
+      "fields": {
+        "Depot": true,
+        "Destination": true,
+        "Route": true,
+        "Box": true,
+        "Weight": true,
+        "Tracking": true
+      },
+      "seconds": 44.1608,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Starts with the bottom tracking ID, inserts NORTHLINE GROUND between DELIVER TO and LARCH DEPOT, and reverses ROUTE and K24."
+      }
+    }
+  ]
+}

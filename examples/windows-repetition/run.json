@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "started": "2026-12-30T13:37:30+00:00",
+  "ollama": "0.40.16",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 6144,
+    "num_predict": 1536,
+    "repeat_penalty": 1.1
+  },
+  "models": {
+    "qwen3-vl:2b-instruct": {
+      "digest": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e",
+      "bytes": 1930568531,
+      "quantization": "Q4_K_M",
+      "parameters": "1.7B",
+      "prompt": "Transcribe every visible word, number and punctuation mark in reading order. Preserve spelling, case, symbols and line breaks. Read columns top to bottom, left to right. For tables, write one row per line with cells separated by spaces. Return only plain text. Do not add Markdown, commentary or corrections."
+    }
+  },
+  "cases": {
+    "legal-penalties": "fccdaf7ba9375e484dcb5f4b3a3c125883b1bdb189efe716b1b31e45aceb3a5f",
+    "purchase-order": "7fe87abc226321e5023db4a2f627f97d8ad01c0cdf944f0b7b1ff939fddb4c37"
+  },
+  "rows": [
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "legal-penalties",
+      "text": "Case 2:08-cv-05768-DSF-SS Document 39-2 Filed 01/20/2010 Page 13 of 36\n\n23. Late Payment of Civil Penalty. If Pacific fails to pay the civil penalty, including interest, required to be paid under Section IV of this Decree (Civil Penalty) when due, Pacific shall pay a stipulated penalty of $1,500 per Day for each Day that the payment is late.\n\n24. The following stipulated penalties shall accrue per violation per Day for each violation of the requirements of this Consent Decree:\n\nPenalty Per Violation Per Day Period of Noncompliance\n$500 1st through 14th Day\n$1,000 15th through 30th Day\n$2,500 31st Day and beyond.\n\n25. Stipulated penalties under this Section shall begin to accrue on the Day after performance is due or on the Day violation occurs, whichever is applicable, and shall continue to accrue until performance is satisfactorily completed or until the violation ceases. Stipulated penalties shall accrue simultaneously for separate violations of this Consent Decree.",
+      "seconds": 4.0359,
+      "reason": "stop",
+      "load_ns": 35327200,
+      "prompt_tokens": 1192,
+      "output_tokens": 266
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "purchase-order",
+      "error": "Ollama HTTP 500 {\"error\":\"prediction aborted, token repeat limit reached\"}"
+    }
+  ],
+  "environment": "Repetition test · Windows · RTX 3050 6 GB"
+}

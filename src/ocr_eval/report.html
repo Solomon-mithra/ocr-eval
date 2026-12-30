@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<meta name="description" content="Compare OCR results page by page. Inspect the document, exact field matches, transcription errors and blind reviews.">
+<title>OCR Eval · {{TITLE}}</title>
+<style>
+:root {
+  --ink:#172338; --muted:#51637a; --line:#dbe2ec; --soft:#f3f6fb; --blue:#224ad1;
+  --wash:#edf3ff; --good:#08725b; --bad:#ac361c;
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink); background:#fff; font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,pre{margin:0}
+main,header{width:min(1400px,93%);margin:auto}
+header,.brand,.bar,.inline,.group,.tabs,.row,.labels{display:flex;align-items:center;gap:12px}
+header,.bar,.row{justify-content:space-between}
+header{height:76px;border-bottom:1px solid var(--line)}
+h1{font-size:25px;letter-spacing:-1.1px;line-height:1.1}
+h2{font-size:23px;letter-spacing:-.8px;font-weight:680}
+h3{font-size:18px;letter-spacing:-.35px}
+.brand span{margin-left:5px;padding-left:18px;border-left:1px solid var(--line);color:var(--muted)}
+#reports{display:flex;align-items:center;gap:24px;border-bottom:1px solid var(--line)}
+#reports a{color:var(--muted);padding:12px 0 10px;border-bottom:2px solid transparent;text-decoration:none;font-size:14px;font-weight:550}
+#reports a:last-child{margin-left:auto}
+#reports a:hover,#reports a[aria-current]{color:var(--blue);border-color:var(--blue)}
+button,select{cursor:pointer;font:inherit;font-weight:550;color:inherit;background:transparent;border:0;padding:0}
+button:focus-visible,select:focus-visible{outline:3px solid #5272ff;outline-offset:2px}
+button:hover{color:var(--blue)}
+button.box, select{font-size:14px;border:1px solid #c8d1de;padding:8px 13px;border-radius:7px;background:white}
+button.box:hover,select:hover{border-color:var(--blue)}
+small,.sub,.labels{font-size:13px;color:var(--muted)}
+.bar{margin:26px 0 14px;flex-wrap:wrap}
+#meta{gap:24px}
+#counts{font-size:14px;color:var(--muted)}
+#ranking{overflow:auto;border:1px solid var(--line);border-radius:11px}
+#scrollHint{display:block;margin-top:6px;text-align:right}
+table{width:100%;border-spacing:0;text-align:right;white-space:nowrap}
+th,td{padding:13px 20px;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:550;color:var(--muted);background:var(--soft);padding-block:10px}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+td:first-child,th:first-child{position:sticky;left:0;background:white}
+th:first-child{background:var(--soft)}
+tbody tr{cursor:pointer}
+tr:last-child td{border:0}
+tbody tr:hover td{background:#f8faff}
+tr.active td{background:var(--wash);font-weight:550}
+tr.active td:first-child{box-shadow:inset 3px 0 var(--blue)}
+td:first-child button{display:flex;align-items:center;gap:11px}
+td:first-child button:before{content:"";height:13px;width:13px;background:#fff;border:1px solid #abb9cc;border-radius:50%}
+.active td:first-child button{color:var(--blue)}
+.active td:first-child button:before{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 3px white}
+.meter{display:inline-block;width:clamp(64px,10vw,170px);height:10px;border-radius:3px;background:#dce3ee;margin:0 14px 1px 0;vertical-align:middle;overflow:hidden}
+.meter b{display:block;background:#248173;height:100%;border-radius:3px}
+#review{border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1.12fr);overflow:hidden}
+#list{padding:8px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+#list button{text-align:left;padding:10px;display:flex;gap:10px;align-items:center;border-radius:7px;font-size:14px;line-height:1.25}
+#list button:hover{background:var(--soft)}
+#list button[aria-pressed=true]{background:var(--wash);color:var(--blue)}
+#list small{display:block;margin-top:4px;font-weight:450;font-size:12px}
+#list img{width:32px;height:40px;object-fit:cover;object-position:top;border-radius:3px;box-shadow:0 1px 3px #25385736}
+#viewer{min-width:0;background:#edf1f6;border-right:1px solid var(--line);padding:24px 24px 30px}
+#viewer p{line-height:1.5;margin:6px 0 22px;color:var(--muted);font-size:14px}
+#viewer .row{gap:8px}
+#zoom{display:block;margin:auto;width:100%;cursor:zoom-in}
+#zoom img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;filter:drop-shadow(0 4px 6px #20365526)}
+#enlarge{display:grid;place-items:center;padding:5px}
+#detail{min-width:0;padding:22px 24px}
+#select{min-width:145px;max-width:100%}
+#metric{font-size:14px;margin-top:7px;gap:18px;flex-wrap:wrap;color:var(--muted)}
+#metric b{font-weight:620;color:var(--ink)}
+#judgment{margin-top:19px;padding:13px 16px;background:#f4f7fa;border-radius:7px;font-size:14px}
+#judgment p{margin-top:6px;overflow-wrap:anywhere}
+.minor,.major,.bad{color:var(--bad)}
+.complete,.good{color:var(--good)}
+.tabs{gap:21px;border-bottom:1px solid var(--line);margin-top:15px;overflow:auto}
+.tabs button{border-bottom:2px solid transparent;padding:10px 0;font-size:14px;color:var(--muted);white-space:nowrap}
+.tabs button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+#output{padding-top:18px;font-size:14px}
+pre,code{font:14px/1.65 ui-monospace,"SFMono-Regular",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.added,.missing{border-radius:2px;font-weight:650;padding:1px 0}
+.added{background:#ffe0d9;color:#962d1a}
+.missing{background:#c8f2e7;color:#005942}
+.labels{margin:0 0 14px;font-size:12px;gap:14px;flex-wrap:wrap}
+.labels span{padding:2px 5px;font-weight:500}
+.field{border-bottom:1px solid var(--line);margin-bottom:12px;padding-bottom:10px}
+.field code{display:block;margin-top:4px}
+#source{margin-top:18px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+#source summary{cursor:pointer;color:var(--blue);font-weight:600}
+#source a{color:var(--blue)}
+#source p{font-size:13px;margin:9px 0}
+#scoring{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}
+#scoring label{font-size:14px;font-weight:550}
+#scoring select{margin-left:6px}
+#output{max-height:600px;overflow-y:auto;padding-right:5px}
+#warning{margin:12px 0;color:var(--bad)}
+footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:20px 0 36px;color:var(--muted);font-size:13px}
+dialog{width:min(650px,95vw);padding:26px;border:0;border-radius:12px;max-height:90dvh;color:inherit}
+dialog::backdrop{background:#101d32ab}
+dialog h3{margin:18px 0 5px}
+dialog p{margin:8px 0;overflow-wrap:anywhere}
+dialog .bar{margin-top:0}
+#lightbox{width:fit-content;max-width:97vw;padding:14px}
+#lightbox img{max-width:100%;display:block}
+#lightbox .bar{position:sticky;top:0;background:white;padding-bottom:6px}
+[hidden]{display:none!important}
+@media(max-width:1120px){
+ #review{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #list{grid-column:1/-1;flex-direction:row;overflow:auto;border:0;border-bottom:1px solid var(--line)}
+ #list button{flex:none;max-width:205px}
+ th,td{padding-inline:15px}
+}
+@media(max-width:740px){
+ header{height:64px}.brand span,#time{display:none}
+ #reports{gap:0;justify-content:space-between}
+ #reports a{font-size:clamp(11px,3.3vw,14px)}
+ #reports a:last-child{margin-left:0}
+ #warning{font-size:13px}
+ .meter{display:none}
+ h1{font-size:22px}h2{font-size:20px}
+ .bar{margin-top:20px;gap:8px}
+ #review{display:block}
+ #detail,#viewer{padding:17px}
+ #viewer{border-right:0}
+ #viewer p{margin-bottom:13px}
+ #zoom img{max-height:365px}
+ #list button{font-size:13px;padding:7px}
+ #list img{width:25px;height:34px}
+ th,td{padding:11px;font-size:13px}
+ .tabs{gap:15px}
+ #metric{gap:10px}
+ #select{max-width:55%;min-width:0}
+ #select,button.box{font-size:13px}
+ #detail .row{flex-wrap:wrap}
+ #judgment .row{gap:3px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#224ad1" stroke-width="3.2" stroke-linecap="round">
+      <path d="M3 10V5Q3 3 5 3H10 M24 3H29Q31 3 31 5V10 M31 24V29Q31 31 29 31H24 M10 31H5Q3 31 3 29V24"/>
+      <path d="M10 11H24 M10 23H20" stroke="#172338"/><path d="M3 17H31"/>
+    </svg>
+    <h1>OCR Eval</h1><span id="environment">Run report</span>
+  </div>
+  <div id="meta" class="inline"><small id="time"></small><button class="box" id="info">Run details</button></div>
+</header>
+<main>
+  <nav id="reports" aria-label="Benchmark reports" hidden></nav>
+  <div class="bar"><h2>Model comparison</h2><div id="counts"></div></div>
+  <div id="ranking">
+    <table aria-label="Model results. Choose a model to inspect its pages.">
+      <thead><tr><th>Model</th><th>Fields matched</th><th>Exact pages</th><th id="judged">Reviewed complete</th><th>Char. error ↓</th><th>Word error ↓</th><th>Median time</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+  </div>
+  <small id="scrollHint" hidden>Scroll across for more scores →</small>
+  <div id="scoring" hidden>
+    <label>Scoring <select id="format"><option value="original">Raw response</option><option value="plain">Text only</option></select></label>
+    <small id="policy"></small>
+  </div>
+  <p id="warning" hidden></p>
+  <div class="bar"><h2>Document review</h2><select id="select" aria-label="Model to review"></select></div>
+  <section id="review">
+    <nav id="list" aria-label="Choose a document"></nav>
+    <div id="viewer">
+      <div class="row"><h3 id="title"></h3><button id="enlarge" aria-label="Enlarge page"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1 7V1H7 M11 1H17V7 M17 11V17H11 M7 17H1V11"/></svg></button></div>
+      <p id="challenge"></p>
+      <button id="zoom" aria-label="Open full-size document"><img id="page" alt=""></button>
+      <details id="source" hidden><summary id="origin"></summary><p id="credit"></p><a id="external" rel="noreferrer noopener" target="_blank">View original document ↗</a></details>
+    </div>
+    <div id="detail">
+      <div class="row"><h3 id="name"></h3><small id="latency"></small></div>
+      <div class="group" id="metric"></div>
+      <div id="judgment" hidden></div>
+      <div class="tabs" aria-label="Inspection mode">
+        <button data-mode="diff">Differences</button><button data-mode="text">Output</button><button data-mode="reference">Reference</button><button data-mode="fields">Fields</button>
+      </div>
+      <div id="output" aria-live="polite"></div>
+    </div>
+  </section>
+  <footer><span>Choose a model and a page to inspect its transcription.</span><button id="method">How scores work</button></footer>
+</main>
+<dialog id="details"><div class="bar"><h2>Run details</h2><button class="box" onclick="this.closest('dialog').close()">Close</button></div>
+  <p id="setting"></p>
+  <h3>How scores work</h3>
+  <p>Exact pages match after Unicode NFC and whitespace normalization. Case, punctuation, order and markup count. Character and word error rates average page-level edit distances divided by reference lengths. Insertions can push rates above 100%.</p>
+  <p>The optional text-only view removes HTML table tags, Markdown table separators and paired bold markers. It cannot reconstruct empty cells or prove correct row associations. The Output tab always shows the raw response. Visual judgments use the original response in both views.</p>
+  <p>Fields count matching reference spans anywhere on a page. A match alone cannot verify placement. Token recall and precision ignore word order and count repeated words separately.</p>
+  <p>Latency is the median wall time per request, including model loading. Failed requests count as zero field hits and zero complete pages. Error rates and time are withheld for models with failed requests. Length-limited answers count as returned.</p>
+  <p id="rubric"></p><div id="models"></div>
+</dialog>
+<dialog id="lightbox"><div class="bar"><h3 id="zoomTitle"></h3><button class="box" onclick="this.closest('dialog').close()">Close</button></div><img id="large" alt=""></dialog>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("data").textContent);
+const names = Object.keys(data.models);
+$("environment").textContent = data.environment || "Run report";
+const strict = {summary:data.summary, rows:data.rows};
+const pages = data.cases;
+const labels = {"glm-ocr:latest":"GLM-OCR","qwen3-vl:2b-instruct":"Qwen3-VL 2B","gemma3:4b":"Gemma 3 4B"};
+const nameOf = id => Object.hasOwn(labels,id) ? labels[id] : id;
+const pct = x => (100*x).toFixed(2) + "%";
+const count = n => n + " / " + pages.length;
+const hits = r => Object.values(r.fields).filter(Boolean).length;
+const missing = r => r.error ? Infinity : Object.keys(r.fields).length - hits(r);
+let model = names[0], mode = "diff";
+let rows = new Map(data.rows.map(r => [JSON.stringify([r.model,r.case]),r]));
+const lookup = id => rows.get(JSON.stringify([model,id]));
+let page = pages.reduce((a,b) => missing(lookup(a.id)) >= missing(lookup(b.id)) ? a : b);
+
+function add(parent, tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  parent.append(node);
+  return node;
+}
+if (data.navigation) {
+  $("reports").hidden = false;
+  for (const [label,href] of Object.entries(data.navigation)) {
+    const link = add($("reports"),"a",label);
+    link.href = href;
+    if (href === "./") link.setAttribute("aria-current","page");
+  }
+  if (data.text_only) $("format").value = "plain";
+  page = pages.find(p => p.id === "photo-cameron") || page;
+  function readLink() {
+    const [caseId, modelId] = location.hash.slice(1).split("/");
+    page = pages.find(p => p.id === caseId) || page;
+    if (names.includes(modelId)) model = modelId;
+  }
+  readLink();
+  window.addEventListener("hashchange", () => { readLink(); choose(model); });
+}
+function choose(name) {
+  model = name;
+  $("select").value = name;
+  render();
+}
+$("counts").textContent = names.length + (names.length === 1 ? " model" : " models") +
+  "  ·  " + pages.length + (pages.length === 1 ? " page" : " pages") +
+  "  ·  " + pages.reduce((n,p) => n + Object.keys(p.fields).length,0) + " fields";
+$("time").textContent = new Date(data.started).toLocaleString("en-GB", {dateStyle:"medium", timeStyle:"short", timeZone:"UTC"}) + " UTC";
+$("judged").hidden = !data.reviewer;
+$("scoring").hidden = !data.text_only;
+function showScores() {
+const plain = $("format").value === "plain";
+const scores = plain ? data.text_only : strict;
+rows = new Map(scores.rows.map(r => [JSON.stringify([r.model,r.case]),r]));
+$("policy").textContent = plain
+  ? "Ignores common table and bold markup. Visual reviews still use the original output."
+  : "Includes HTML and Markdown. Switch to Text only to check the effect of formatting.";
+$("results").replaceChildren();
+const warnings = [];
+for (const name of names) {
+  const entry = scores.summary[name];
+  const tr = add($("results"),"tr");
+  const button = add(add(tr,"td"),"button",nameOf(name));
+  button.title = name;
+  tr.onclick = () => choose(name);
+  const td = add(tr,"td");
+  add(add(td,"span",undefined,"meter"),"b").style.width = (100*entry.fields/entry.field_count) + "%";
+  add(td,"span",entry.fields + " / " + entry.field_count);
+  add(tr,"td",count(entry.exact));
+  if (data.reviewer) add(tr,"td",count(entry.verdicts.complete));
+  const issues = [];
+  if (entry.truncated) issues.push("hit the output limit on " + entry.truncated + (entry.truncated === 1 ? " page" : " pages"));
+  if (entry.failed) {
+    const cell = add(tr,"td",entry.failed + " failed · averages withheld","bad");
+    cell.colSpan = 3;
+    const retried = data.previous_failures?.some(r => r.model === name);
+    issues.push("failed on " + entry.failed + (entry.failed === 1 ? " page" : " pages") + (retried ? " after a retry" : ""));
+  } else {
+    add(tr,"td",pct(entry.cer));
+    add(tr,"td",pct(entry.wer));
+    add(tr,"td",entry.median_seconds.toFixed(1) + " s");
+  }
+  if (issues.length) warnings.push(nameOf(name) + " " + issues.join(" and ") + ".");
+}
+if (Object.values(scores.summary).some(s => s.failed)) warnings.push("Failed pages score zero.");
+$("warning").hidden = !warnings.length;
+$("warning").textContent = warnings.join(" ");
+render();
+}
+$("format").onchange = showScores;
+for (const name of names) {
+  const config = data.models[name];
+  add($("select"),"option",nameOf(name)).value = name;
+  const info = $("models");
+  add(info,"h3",name);
+  add(info,"p",config.parameters + " · " + config.quantization + " · " + (config.bytes/1e9).toFixed(2) + " GB");
+  add(info,"code",config.digest);
+  add(info,"p",config.prompt);
+  if (data.reviewer) {
+    const s = data.summary[name], v = s.verdicts;
+    add(info,"p",v.complete + " complete · " + v.minor + " minor · " + v.major + " major · " + s.failed + " failed");
+  }
+  for (const r of data.previous_failures || [])
+    if (r.model === name) add(info,"p","Prior failure on " + r.case + " · " + r.error,"bad");
+}
+$("select").value = model;
+$("select").onchange = event => choose(event.target.value);
+$("setting").textContent = (data.environment ? data.environment + " · " : "") + "Ollama " + data.ollama + " · " + $("time").textContent +
+  " · Temperature " + data.options.temperature + " · Seed " + data.options.seed +
+  " · Context " + data.options.num_ctx + " · Output limit " + data.options.num_predict;
+if (data.options.repeat_penalty) $("setting").append(" · Repeat penalty " + data.options.repeat_penalty);
+$("rubric").textContent = data.reviewer
+  ? "Blind review by " + data.reviewer + ". Complete preserves all content. Minor flags a cosmetic error. Major flags a changed fact, omission or broken relationship. Formatting alone does not count against completeness."
+  : "This run has no independent visual review.";
+$("info").onclick = $("method").onclick = () => $("details").showModal();
+$("zoom").onclick = $("enlarge").onclick = () => {
+  $("large").src = page.png;
+  $("large").alt = $("zoomTitle").textContent = page.title;
+  $("lightbox").showModal();
+};
+for (const p of pages) {
+  const button = add($("list"),"button");
+  const thumbnail = add(button,"img");
+  thumbnail.alt = "";
+  thumbnail.src = p.png;
+  add(add(button,"span",p.title),"small");
+  button.onclick = () => { page = p; render(); };
+}
+for (const button of document.querySelectorAll(".tabs button")) {
+  button.onclick = () => { mode = button.dataset.mode; renderOutput(lookup(page.id)); };
+}
+function renderOutput(r) {
+  const output = $("output");
+  output.replaceChildren();
+  output.scrollTop = 0;
+  for (const b of document.querySelectorAll(".tabs button"))
+    b.setAttribute("aria-pressed",String(b.dataset.mode === mode));
+  if (mode === "reference") {
+    add(output,"pre",page.reference);
+  } else if (r.error) {
+    add(output,"p",r.error,"bad");
+  } else if (mode === "fields") {
+    for (const [label, value] of Object.entries(page.fields)) {
+      const div = add(output,"div",undefined,"field");
+      const heading = add(div,"div",undefined,"row");
+      add(heading,"b",label);
+      add(heading,"span",r.fields[label] ? "Matched" : "Missed",r.fields[label] ? "good" : "bad");
+      add(div,"code",value);
+    }
+  } else if (mode === "text") {
+    add(output,"pre",r.text || "(Empty response)");
+  } else {
+    const legend = add(output,"div",undefined,"labels");
+    if (r.exact) {
+      add(legend,"strong","Exact match after normalization","good");
+    } else {
+      add(legend,"span","Reference only","missing");
+      add(legend,"span","Output only","added");
+    }
+    const line = add(output,"pre");
+    for (const [cls, text] of r.diff)
+      add(line,"span",cls === "same" ? text : text.replaceAll(" ","·"),cls);
+    if (!r.exact) add(output,"small","A middle dot marks an edited space.");
+  }
+}
+function fitLayout() {
+  const table = $("ranking"), list = $("list");
+  $("scrollHint").hidden = table.scrollWidth <= table.clientWidth;
+  const selected = list.querySelector('[aria-pressed="true"]');
+  if (selected && list.scrollWidth > list.clientWidth) {
+    const box = selected.getBoundingClientRect(), frame = list.getBoundingClientRect();
+    list.scrollLeft += box.left - frame.left + (box.width - frame.width) / 2;
+  }
+}
+window.addEventListener("resize",fitLayout);
+function render() {
+  if (data.navigation && location.protocol !== "file:") {
+    history.replaceState(null, "", "#" + page.id + "/" + model);
+  }
+  Array.from($("results").children).forEach((tr,i) => {
+    const active = names[i] === model;
+    tr.classList.toggle("active",active);
+    tr.querySelector("button").setAttribute("aria-pressed",String(active));
+  });
+  Array.from($("list").children).forEach((button,i) => {
+    const p = pages[i], r = lookup(p.id), hint = button.querySelector("small");
+    button.setAttribute("aria-pressed",String(page.id === p.id));
+    hint.textContent = r.error ? "Failed" : hits(r) + " / " + Object.keys(r.fields).length + " fields";
+    if (r.review) hint.append(" · " + r.review.verdict);
+    hint.className = r.error || r.review?.verdict === "major" ? "bad" : (missing(r) || r.review?.verdict === "minor" ? "" : "good");
+  });
+  fitLayout();
+  $("title").textContent = page.title;
+  $("challenge").textContent = page.challenge;
+  $("page").alt = page.title;
+  $("page").src = page.png;
+  $("source").hidden = !page.provenance;
+  $("origin").textContent = ({photo:"Camera photo",scan:"Scanned page",digital:"Digital document"})[page.kind] || "Source";
+  $("origin").append(" · Source and preparation");
+  $("credit").textContent = page.provenance || "";
+  $("external").hidden = !page.source || !page.source.startsWith("https://");
+  if (!$("external").hidden) $("external").href = page.source;
+  const r = lookup(page.id);
+  $("name").textContent = nameOf(model);
+  $("latency").textContent = r.error ? "Failed" : r.seconds.toFixed(1) + " s" + (r.truncated ? " · Output limit" : "");
+  $("metric").replaceChildren();
+  $("metric").removeAttribute("title");
+  if (!r.error) {
+    for (const [value,label] of [[pct(r.cer)," char. error"],[pct(r.wer)," word error"],[hits(r) + "/" + Object.keys(r.fields).length," fields"]]) {
+      const detail = add($("metric"),"span");
+      add(detail,"b",value);
+      detail.append(label);
+    }
+    $("metric").title = "Token recall " + pct(r.recall) + " · Precision " + pct(r.precision);
+  }
+  $("judgment").hidden = !r.review;
+  if (r.review) {
+    const {verdict,note} = r.review;
+    $("judgment").replaceChildren();
+    const heading = add($("judgment"),"div",undefined,"row");
+    add(heading,"b",({complete:"Complete",minor:"Minor error",major:"Major error"})[verdict],verdict);
+    add(heading,"small",data.reviewer);
+    add($("judgment"),"p",note);
+  }
+  renderOutput(r);
+}
+showScores();
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "reviewer": "Astra 6.3 High",
+  "summary": {
+    "qwen3-vl:2b-instruct": {
+      "succeeded": 1,
+      "failed": 1,
+      "fields": 9,
+      "field_count": 18,
+      "exact": 0,
+      "truncated": 0,
+      "verdicts": {
+        "complete": 0,
+        "minor": 0,
+        "major": 1
+      }
+    }
+  },
+  "rows": [
+    {
+      "case": "legal-penalties",
+      "model": "qwen3-vl:2b-instruct",
+      "cer": 0.03550295857988166,
+      "wer": 0.08823529411764706,
+      "precision": 1.0,
+      "recall": 0.9117647058823529,
+      "exact": false,
+      "fields": {
+        "Case number": true,
+        "Filed": true,
+        "Late penalty": true,
+        "First tier": true,
+        "Second tier": true,
+        "Final tier": true,
+        "Interest": true,
+        "Accrual": true,
+        "Accrual end": true
+      },
+      "seconds": 4.0359,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "The candidate omits all 15 margin line numbers and their links to the corresponding text. The penalty amounts and periods match."
+      }
+    },
+    {
+      "case": "purchase-order",
+      "model": "qwen3-vl:2b-instruct",
+      "error": "Ollama HTTP 500 {\"error\":\"prediction aborted, token repeat limit reached\"}"
+    }
+  ]
+}

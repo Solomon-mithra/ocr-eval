@@ -1,0 +1,109 @@
+{
+  "reviewer": "Astra 6.3 High",
+  "items": {
+    "6cdb0160b6eca373f9e6": {
+      "verdict": "minor",
+      "note": "Adds unprinted dollar signs to 95,223,469.28 and -95,222,582.20. Both amounts and their signs are intact."
+    },
+    "c3766be205f9f55c8de0": {
+      "verdict": "complete",
+      "note": "All counts and balances match, including 20 withdrawals totaling -95,222,582.20 and one fee of -887.08."
+    },
+    "ee4089396dfb50d21c5f": {
+      "verdict": "complete",
+      "note": "The split heading, all five rows, both negative signs and the ending count of 45 are preserved."
+    },
+    "4b7c6b8ea2d8df3a868c": {
+      "verdict": "major",
+      "note": "Drops seven credit balance asterisks, including those after 22,644.78 and 111,745.81. Only the final * S remains."
+    },
+    "80398c772043b7182567": {
+      "verdict": "major",
+      "note": "Moves the 602,543.01 receipt to the opening row, assigns 102.50 to LLOYDS CORPORAT and repeats 111,745.81 in blank balance cells."
+    },
+    "b2ed15989e049be549e0": {
+      "verdict": "major",
+      "note": "Changes Honeybourne from 3,105.00 to 13,050.00, invents McCrestream and omits the closing 31,793.07 * S."
+    },
+    "392665c9c314da8b0b6d": {
+      "verdict": "major",
+      "note": "Drops paragraph number 23, changes “fails” to “shall fail” and removes “for each Day” from the $1,500 clause."
+    },
+    "48c9b9e864b56102573c": {
+      "verdict": "major",
+      "note": "Omits the entire court filing header, including Document 39-2 and the filing date, and all 15 line numbers."
+    },
+    "7773b81096c9d1ff0098": {
+      "verdict": "major",
+      "note": "Moves the filing header below the decree, detaches line numbers and invents a sequence from 25 through 351."
+    },
+    "4c62c4daed9948f291b8": {
+      "verdict": "minor",
+      "note": "Uses straight quotation marks around Retail Space. The 3,839 square feet, section references and three percentages match."
+    },
+    "8b50d4693388a5189395": {
+      "verdict": "major",
+      "note": "Drops “three thousand” from the written area and changes the operating charges reference in 1.16 from 5.2(f) to 5.3(c)."
+    },
+    "edeeed1b64277be8cfb0": {
+      "verdict": "minor",
+      "note": "Uses Tenant's with a straight apostrophe. The lease terms, cross-references, dates and percentages match."
+    },
+    "3fd0f16537034fe91df5": {
+      "verdict": "minor",
+      "note": "Changes CNUT to Cnut on the 4.28 item. Its code, both void notices and all amounts match."
+    },
+    "c6710186380f52dabb46": {
+      "verdict": "complete",
+      "note": "Both ** VOIDED ENTRY ** lines, all item codes and prices, 6.9750 % tax rate and 31.53 VISA tender match."
+    },
+    "fb09756ad91e3b1b67b2": {
+      "verdict": "major",
+      "note": "Assigns 2.82 to voided QTIPS, shifts subsequent prices, gives QUEST 31.53 instead of 6.96 and loses VISA TEND."
+    },
+    "14785c3b7c86b5f757f7": {
+      "verdict": "major",
+      "note": "Drops both printed operators in MWST + Netto = Brutto. The tax values remain in column order."
+    },
+    "52b79555166e1ebc2768": {
+      "verdict": "major",
+      "note": "Omits LIDL and transcribes Schlafover as Schlaover for both 0301558 and 0301438."
+    },
+    "ca152296789111672705": {
+      "verdict": "major",
+      "note": "Changes LIDL to L&DL and omits the 0,99 A price, both 4,99 B prices and the zu zahlen label."
+    },
+    "48e8975a30028cde3bb4": {
+      "verdict": "minor",
+      "note": "Spells Rech.Nr. as Rechn. Nr., Schweinschnitzel as Schweinscnitzel and Chässpätzli as Chäspätzli. Items and prices remain identifiable."
+    },
+    "81a0a3d4a23c50c266dc": {
+      "verdict": "minor",
+      "note": "Adds one s in Chässspätzli. The dish still corresponds to CHF 18.50, and all other text matches."
+    },
+    "d0164e0af1b4412bd952": {
+      "verdict": "major",
+      "note": "Omits all four à markers that identify prices per item, including the 4.50 unit price for two lattes totaling 9.00."
+    },
+    "2f9529f1faa96c4df2da": {
+      "verdict": "major",
+      "note": "Omits Page 3 of 5, the 08/22/2017 print date and three vertical labels. Changes unit price decimal points to commas throughout."
+    },
+    "408b08129b028a0c8666": {
+      "verdict": "major",
+      "note": "Changes order 545253 to 545283 and the labor rate from $85.0000 to $5.0000. Replaces approval terms with invented rejection and cancellation rights."
+    },
+    "318824bd649f4c546143": {
+      "verdict": "major",
+      "note": "Omits the City of Chattanooga and Mayor Andy Berke letterhead, page number and entire contact footer."
+    },
+    "69325487e315ba93b1ab": {
+      "verdict": "major",
+      "note": "Omits the printed page number 1 above the footer. All six vendors are preserved in two columns."
+    },
+    "b6bafbd24dfd58ccb8eb": {
+      "verdict": "major",
+      "note": "Changes Ordered Steps Lawncare & More to Ordered Steps Lawcare & More and omits the first (2) and page number 1."
+    }
+  }
+}

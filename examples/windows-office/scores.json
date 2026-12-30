@@ -1,0 +1,1456 @@
+{
+  "reviewer": "Astra 6.3 High",
+  "summary": {
+    "glm-ocr:latest": {
+      "succeeded": 9,
+      "failed": 0,
+      "fields": 62,
+      "field_count": 78,
+      "exact": 2,
+      "truncated": 0,
+      "cer": 0.18131725836705956,
+      "wer": 0.15051455229702923,
+      "precision": 0.9156145141014406,
+      "recall": 0.857624881254169,
+      "median_seconds": 4.7541,
+      "verdicts": {
+        "complete": 2,
+        "minor": 2,
+        "major": 5
+      }
+    },
+    "qwen3-vl:2b-instruct": {
+      "succeeded": 8,
+      "failed": 1,
+      "fields": 60,
+      "field_count": 78,
+      "exact": 1,
+      "truncated": 1,
+      "verdicts": {
+        "complete": 1,
+        "minor": 2,
+        "major": 5
+      }
+    },
+    "gemma3:4b": {
+      "succeeded": 9,
+      "failed": 0,
+      "fields": 58,
+      "field_count": 78,
+      "exact": 0,
+      "truncated": 0,
+      "cer": 0.1349528295251385,
+      "wer": 0.2071140597723996,
+      "precision": 0.9060443444747397,
+      "recall": 0.8738865558584681,
+      "median_seconds": 8.1932,
+      "verdicts": {
+        "complete": 0,
+        "minor": 2,
+        "major": 7
+      }
+    }
+  },
+  "rows": [
+    {
+      "case": "bank-chase",
+      "model": "glm-ocr:latest",
+      "cer": 0.0,
+      "wer": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": true,
+      "fields": {
+        "Opening balance": true,
+        "Deposits": true,
+        "Withdrawal count": true,
+        "Withdrawals": true,
+        "Fees": true,
+        "Closing balance": true
+      },
+      "seconds": 53.4277,
+      "truncated": false,
+      "review": {
+        "verdict": "complete",
+        "note": "All counts and balances match, including 20 withdrawals totaling -95,222,582.20 and one fee of -887.08."
+      }
+    },
+    {
+      "case": "bank-sutton",
+      "model": "glm-ocr:latest",
+      "cer": 1.2603550295857988,
+      "wer": 0.6968325791855203,
+      "precision": 0.5491803278688525,
+      "recall": 0.3031674208144796,
+      "exact": false,
+      "fields": {
+        "Opening balance": false,
+        "Lloyds receipt": true,
+        "Cheque": false,
+        "Chaps fee": false,
+        "Receipt and balance": false,
+        "First debit": false,
+        "Second debit": false,
+        "Final payment": false,
+        "Carried balance": true
+      },
+      "seconds": 13.5413,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Drops seven credit balance asterisks, including those after 22,644.78 and 111,745.81. Only the final * S remains."
+      }
+    },
+    {
+      "case": "legal-penalties",
+      "model": "glm-ocr:latest",
+      "cer": 0.1301775147928994,
+      "wer": 0.21764705882352942,
+      "precision": 0.9006211180124224,
+      "recall": 0.8529411764705882,
+      "exact": false,
+      "fields": {
+        "Case number": false,
+        "Filed": false,
+        "Late penalty": true,
+        "First tier": false,
+        "Second tier": false,
+        "Final tier": false,
+        "Interest": true,
+        "Accrual": true,
+        "Accrual end": true
+      },
+      "seconds": 3.4879,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Omits the entire court filing header, including Document 39-2 and the filing date, and all 15 line numbers."
+      }
+    },
+    {
+      "case": "legal-lease",
+      "model": "glm-ocr:latest",
+      "cer": 0.03041144901610018,
+      "wer": 0.1,
+      "precision": 0.9,
+      "recall": 0.9,
+      "exact": false,
+      "fields": {
+        "Saturday hours": true,
+        "Guarantor": false,
+        "Retail area": true,
+        "Tax year start": true,
+        "Tax year end": true,
+        "Tax adjustment": true,
+        "Operating share": true,
+        "Office share": true,
+        "Tax share": true
+      },
+      "seconds": 4.7541,
+      "truncated": false,
+      "review": {
+        "verdict": "minor",
+        "note": "Uses straight quotation marks around Retail Space. The 3,839 square feet, section references and three percentages match."
+      }
+    },
+    {
+      "case": "photo-cameron",
+      "model": "glm-ocr:latest",
+      "cer": 0.0,
+      "wer": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": true,
+      "fields": {
+        "Store": true,
+        "Transaction": true,
+        "First item": true,
+        "Voided item": true,
+        "Last item": true,
+        "Subtotal": true,
+        "Sales tax": true,
+        "Total": true,
+        "Change": true
+      },
+      "seconds": 4.1033,
+      "truncated": false,
+      "review": {
+        "verdict": "complete",
+        "note": "Both ** VOIDED ENTRY ** lines, all item codes and prices, 6.9750 % tax rate and 31.53 VISA tender match."
+      }
+    },
+    {
+      "case": "photo-aurich",
+      "model": "glm-ocr:latest",
+      "cer": 0.017857142857142856,
+      "wer": 0.041666666666666664,
+      "precision": 0.971830985915493,
+      "recall": 0.9583333333333334,
+      "exact": false,
+      "fields": {
+        "Branch": true,
+        "Date and time": true,
+        "Unit price": true,
+        "Product code and price": true,
+        "Total due": true,
+        "Reduced VAT": true,
+        "Standard VAT": true,
+        "VAT summary": true,
+        "VAT ID": true
+      },
+      "seconds": 4.1634,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Omits LIDL and transcribes Schlafover as Schlaover for both 0301558 and 0301438."
+      }
+    },
+    {
+      "case": "photo-scheidegg",
+      "model": "glm-ocr:latest",
+      "cer": 0.0031746031746031746,
+      "wer": 0.02040816326530612,
+      "precision": 0.9795918367346939,
+      "recall": 0.9795918367346939,
+      "exact": false,
+      "fields": {
+        "Restaurant": true,
+        "Bill number": true,
+        "Date and time": true,
+        "Table": true,
+        "Coffee": true,
+        "Main course": true,
+        "Franc total": true,
+        "VAT": true,
+        "Euro equivalent": true
+      },
+      "seconds": 3.0782,
+      "truncated": false,
+      "review": {
+        "verdict": "minor",
+        "note": "Adds one s in Chässspätzli. The dish still corresponds to CHF 18.50, and all other text matches."
+      }
+    },
+    {
+      "case": "purchase-order",
+      "model": "glm-ocr:latest",
+      "cer": 0.046038069942452416,
+      "wer": 0.136,
+      "precision": 0.9393063583815029,
+      "recall": 0.8666666666666667,
+      "exact": false,
+      "fields": {
+        "Purchase order": true,
+        "Vendor ID": true,
+        "Vendor": true,
+        "Date": true,
+        "Payment terms": true,
+        "Labor rate": false,
+        "Pickup rate": false,
+        "Body shop": false,
+        "Approval": true
+      },
+      "seconds": 9.4146,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Omits Page 3 of 5, the 08/22/2017 print date and three vertical labels. Changes unit price decimal points to commas throughout."
+      }
+    },
+    {
+      "case": "bid-letter",
+      "model": "glm-ocr:latest",
+      "cer": 0.1438415159345392,
+      "wer": 0.14207650273224043,
+      "precision": 1.0,
+      "recall": 0.8579234972677595,
+      "exact": false,
+      "fields": {
+        "Date": true,
+        "Bid numbers": true,
+        "Contracts": true,
+        "Renewal": true,
+        "Annual estimate": true,
+        "Invited": true,
+        "Responded": true,
+        "Vendor": true,
+        "Department": true
+      },
+      "seconds": 4.9515,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Omits the City of Chattanooga and Mayor Andy Berke letterhead, page number and entire contact footer."
+      }
+    },
+    {
+      "case": "bank-chase",
+      "model": "qwen3-vl:2b-instruct",
+      "cer": 0.0,
+      "wer": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": true,
+      "fields": {
+        "Opening balance": true,
+        "Deposits": true,
+        "Withdrawal count": true,
+        "Withdrawals": true,
+        "Fees": true,
+        "Closing balance": true
+      },
+      "seconds": 8.6211,
+      "truncated": false,
+      "review": {
+        "verdict": "complete",
+        "note": "The split heading, all five rows, both negative signs and the ending count of 45 are preserved."
+      }
+    },
+    {
+      "case": "bank-sutton",
+      "model": "qwen3-vl:2b-instruct",
+      "cer": 0.26373626373626374,
+      "wer": 0.24434389140271492,
+      "precision": 0.8699186991869918,
+      "recall": 0.9683257918552036,
+      "exact": false,
+      "fields": {
+        "Opening balance": false,
+        "Lloyds receipt": true,
+        "Cheque": false,
+        "Chaps fee": false,
+        "Receipt and balance": false,
+        "First debit": false,
+        "Second debit": true,
+        "Final payment": true,
+        "Carried balance": true
+      },
+      "seconds": 8.5843,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Moves the 602,543.01 receipt to the opening row, assigns 102.50 to LLOYDS CORPORAT and repeats 111,745.81 in blank balance cells."
+      }
+    },
+    {
+      "case": "legal-penalties",
+      "model": "qwen3-vl:2b-instruct",
+      "cer": 1.4299802761341223,
+      "wer": 2.223529411764706,
+      "precision": 0.3413654618473896,
+      "recall": 1.0,
+      "exact": false,
+      "fields": {
+        "Case number": true,
+        "Filed": true,
+        "Late penalty": true,
+        "First tier": true,
+        "Second tier": true,
+        "Final tier": true,
+        "Interest": true,
+        "Accrual": true,
+        "Accrual end": true
+      },
+      "seconds": 16.5037,
+      "truncated": true,
+      "review": {
+        "verdict": "major",
+        "note": "Moves the filing header below the decree, detaches line numbers and invents a sequence from 25 through 351."
+      }
+    },
+    {
+      "case": "legal-lease",
+      "model": "qwen3-vl:2b-instruct",
+      "cer": 0.0008944543828264759,
+      "wer": 0.0058823529411764705,
+      "precision": 0.9941176470588236,
+      "recall": 0.9941176470588236,
+      "exact": false,
+      "fields": {
+        "Saturday hours": true,
+        "Guarantor": true,
+        "Retail area": true,
+        "Tax year start": true,
+        "Tax year end": true,
+        "Tax adjustment": true,
+        "Operating share": true,
+        "Office share": true,
+        "Tax share": true
+      },
+      "seconds": 4.2079,
+      "truncated": false,
+      "review": {
+        "verdict": "minor",
+        "note": "Uses Tenant's with a straight apostrophe. The lease terms, cross-references, dates and percentages match."
+      }
+    },
+    {
+      "case": "photo-cameron",
+      "model": "qwen3-vl:2b-instruct",
+      "cer": 0.00683371298405467,
+      "wer": 0.011764705882352941,
+      "precision": 0.9882352941176471,
+      "recall": 0.9882352941176471,
+      "exact": false,
+      "fields": {
+        "Store": true,
+        "Transaction": true,
+        "First item": true,
+        "Voided item": true,
+        "Last item": true,
+        "Subtotal": true,
+        "Sales tax": true,
+        "Total": true,
+        "Change": true
+      },
+      "seconds": 4.6764,
+      "truncated": false,
+      "review": {
+        "verdict": "minor",
+        "note": "Changes CNUT to Cnut on the 4.28 item. Its code, both void notices and all amounts match."
+      }
+    },
+    {
+      "case": "photo-aurich",
+      "model": "qwen3-vl:2b-instruct",
+      "cer": 0.1096938775510204,
+      "wer": 0.19444444444444445,
+      "precision": 1.0,
+      "recall": 0.9722222222222222,
+      "exact": false,
+      "fields": {
+        "Branch": true,
+        "Date and time": true,
+        "Unit price": true,
+        "Product code and price": true,
+        "Total due": true,
+        "Reduced VAT": false,
+        "Standard VAT": false,
+        "VAT summary": true,
+        "VAT ID": true
+      },
+      "seconds": 4.4988,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Drops both printed operators in MWST + Netto = Brutto. The tax values remain in column order."
+      }
+    },
+    {
+      "case": "photo-scheidegg",
+      "model": "qwen3-vl:2b-instruct",
+      "cer": 0.02857142857142857,
+      "wer": 0.12244897959183673,
+      "precision": 0.9565217391304348,
+      "recall": 0.8979591836734694,
+      "exact": false,
+      "fields": {
+        "Restaurant": true,
+        "Bill number": true,
+        "Date and time": true,
+        "Table": true,
+        "Coffee": false,
+        "Main course": false,
+        "Franc total": true,
+        "VAT": true,
+        "Euro equivalent": true
+      },
+      "seconds": 3.2579,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Omits all four à markers that identify prices per item, including the 4.50 unit price for two lattes totaling 9.00."
+      }
+    },
+    {
+      "case": "bid-letter",
+      "model": "qwen3-vl:2b-instruct",
+      "cer": 0.07062876830318691,
+      "wer": 0.09289617486338798,
+      "precision": 1.0,
+      "recall": 0.994535519125683,
+      "exact": false,
+      "fields": {
+        "Date": true,
+        "Bid numbers": true,
+        "Contracts": true,
+        "Renewal": true,
+        "Annual estimate": true,
+        "Invited": true,
+        "Responded": true,
+        "Vendor": true,
+        "Department": true
+      },
+      "seconds": 4.9998,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Omits the printed page number 1 above the footer. All six vendors are preserved in two columns."
+      }
+    },
+    {
+      "case": "bank-chase",
+      "model": "gemma3:4b",
+      "cer": 0.009302325581395349,
+      "wer": 0.07407407407407407,
+      "precision": 0.9259259259259259,
+      "recall": 0.9259259259259259,
+      "exact": false,
+      "fields": {
+        "Opening balance": true,
+        "Deposits": false,
+        "Withdrawal count": true,
+        "Withdrawals": false,
+        "Fees": true,
+        "Closing balance": true
+      },
+      "seconds": 18.8277,
+      "truncated": false,
+      "review": {
+        "verdict": "minor",
+        "note": "Adds unprinted dollar signs to 95,223,469.28 and -95,222,582.20. Both amounts and their signs are intact."
+      }
+    },
+    {
+      "case": "bank-sutton",
+      "model": "gemma3:4b",
+      "cer": 0.16821639898562976,
+      "wer": 0.16289592760180996,
+      "precision": 0.927536231884058,
+      "recall": 0.8687782805429864,
+      "exact": false,
+      "fields": {
+        "Opening balance": true,
+        "Lloyds receipt": true,
+        "Cheque": true,
+        "Chaps fee": true,
+        "Receipt and balance": false,
+        "First debit": true,
+        "Second debit": true,
+        "Final payment": false,
+        "Carried balance": false
+      },
+      "seconds": 12.9923,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Changes Honeybourne from 3,105.00 to 13,050.00, invents McCrestream and omits the closing 31,793.07 * S."
+      }
+    },
+    {
+      "case": "legal-penalties",
+      "model": "gemma3:4b",
+      "cer": 0.03648915187376726,
+      "wer": 0.12352941176470589,
+      "precision": 0.8982035928143712,
+      "recall": 0.8823529411764706,
+      "exact": false,
+      "fields": {
+        "Case number": true,
+        "Filed": true,
+        "Late penalty": true,
+        "First tier": true,
+        "Second tier": true,
+        "Final tier": true,
+        "Interest": true,
+        "Accrual": true,
+        "Accrual end": true
+      },
+      "seconds": 7.636,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Drops paragraph number 23, changes “fails” to “shall fail” and removes “for each Day” from the $1,500 clause."
+      }
+    },
+    {
+      "case": "legal-lease",
+      "model": "gemma3:4b",
+      "cer": 0.01967799642218247,
+      "wer": 0.023529411764705882,
+      "precision": 0.9940119760479041,
+      "recall": 0.9764705882352941,
+      "exact": false,
+      "fields": {
+        "Saturday hours": true,
+        "Guarantor": true,
+        "Retail area": true,
+        "Tax year start": true,
+        "Tax year end": true,
+        "Tax adjustment": true,
+        "Operating share": true,
+        "Office share": true,
+        "Tax share": true
+      },
+      "seconds": 7.7908,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Drops “three thousand” from the written area and changes the operating charges reference in 1.16 from 5.2(f) to 5.3(c)."
+      }
+    },
+    {
+      "case": "photo-cameron",
+      "model": "gemma3:4b",
+      "cer": 0.21184510250569477,
+      "wer": 0.2823529411764706,
+      "precision": 0.896551724137931,
+      "recall": 0.9176470588235294,
+      "exact": false,
+      "fields": {
+        "Store": true,
+        "Transaction": true,
+        "First item": true,
+        "Voided item": false,
+        "Last item": false,
+        "Subtotal": true,
+        "Sales tax": true,
+        "Total": true,
+        "Change": true
+      },
+      "seconds": 8.5675,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Assigns 2.82 to voided QTIPS, shifts subsequent prices, gives QUEST 31.53 instead of 6.96 and loses VISA TEND."
+      }
+    },
+    {
+      "case": "photo-aurich",
+      "model": "gemma3:4b",
+      "cer": 0.288265306122449,
+      "wer": 0.4722222222222222,
+      "precision": 0.9833333333333333,
+      "recall": 0.8194444444444444,
+      "exact": false,
+      "fields": {
+        "Branch": true,
+        "Date and time": true,
+        "Unit price": true,
+        "Product code and price": false,
+        "Total due": false,
+        "Reduced VAT": false,
+        "Standard VAT": false,
+        "VAT summary": true,
+        "VAT ID": true
+      },
+      "seconds": 6.4789,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Changes LIDL to L&DL and omits the 0,99 A price, both 4,99 B prices and the zu zahlen label."
+      }
+    },
+    {
+      "case": "photo-scheidegg",
+      "model": "gemma3:4b",
+      "cer": 0.12063492063492064,
+      "wer": 0.24489795918367346,
+      "precision": 0.7962962962962963,
+      "recall": 0.8775510204081632,
+      "exact": false,
+      "fields": {
+        "Restaurant": true,
+        "Bill number": false,
+        "Date and time": false,
+        "Table": true,
+        "Coffee": true,
+        "Main course": false,
+        "Franc total": true,
+        "VAT": false,
+        "Euro equivalent": true
+      },
+      "seconds": 5.8544,
+      "truncated": false,
+      "review": {
+        "verdict": "minor",
+        "note": "Spells Rech.Nr. as Rechn. Nr., Schweinschnitzel as Schweinscnitzel and Chässpätzli as Chäspätzli. Items and prices remain identifiable."
+      }
+    },
+    {
+      "case": "purchase-order",
+      "model": "gemma3:4b",
+      "cer": 0.35325365205843295,
+      "wer": 0.45866666666666667,
+      "precision": 0.7435897435897436,
+      "recall": 0.6186666666666667,
+      "exact": false,
+      "fields": {
+        "Purchase order": false,
+        "Vendor ID": false,
+        "Vendor": true,
+        "Date": true,
+        "Payment terms": true,
+        "Labor rate": false,
+        "Pickup rate": true,
+        "Body shop": true,
+        "Approval": false
+      },
+      "seconds": 14.1247,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Changes order 545253 to 545283 and the labor rate from $85.0000 to $5.0000. Replaces approval terms with invented rejection and cancellation rights."
+      }
+    },
+    {
+      "case": "bid-letter",
+      "model": "gemma3:4b",
+      "cer": 0.0068906115417743325,
+      "wer": 0.02185792349726776,
+      "precision": 0.988950276243094,
+      "recall": 0.9781420765027322,
+      "exact": false,
+      "fields": {
+        "Date": true,
+        "Bid numbers": true,
+        "Contracts": false,
+        "Renewal": true,
+        "Annual estimate": true,
+        "Invited": true,
+        "Responded": true,
+        "Vendor": true,
+        "Department": true
+      },
+      "seconds": 8.1932,
+      "truncated": false,
+      "review": {
+        "verdict": "major",
+        "note": "Changes Ordered Steps Lawncare & More to Ordered Steps Lawcare & More and omits the first (2) and page number 1."
+      }
+    },
+    {
+      "case": "purchase-order",
+      "model": "qwen3-vl:2b-instruct",
+      "error": "Ollama HTTP 500 {\"error\":\"prediction aborted, token repeat limit reached\"}"
+    }
+  ],
+  "text_only": {
+    "reviewer": "Astra 6.3 High",
+    "summary": {
+      "glm-ocr:latest": {
+        "succeeded": 9,
+        "failed": 0,
+        "fields": 73,
+        "field_count": 78,
+        "exact": 2,
+        "truncated": 0,
+        "cer": 0.03674025749074788,
+        "wer": 0.064994190306079,
+        "precision": 0.9833464801447981,
+        "recall": 0.9353021059902173,
+        "median_seconds": 4.7541,
+        "verdicts": {
+          "complete": 2,
+          "minor": 2,
+          "major": 5
+        }
+      },
+      "qwen3-vl:2b-instruct": {
+        "succeeded": 8,
+        "failed": 1,
+        "fields": 60,
+        "field_count": 78,
+        "exact": 1,
+        "truncated": 1,
+        "verdicts": {
+          "complete": 1,
+          "minor": 2,
+          "major": 5
+        }
+      },
+      "gemma3:4b": {
+        "succeeded": 9,
+        "failed": 0,
+        "fields": 58,
+        "field_count": 78,
+        "exact": 0,
+        "truncated": 0,
+        "cer": 0.13444662856335668,
+        "wer": 0.2044996806874323,
+        "precision": 0.9085986228910871,
+        "recall": 0.8765009349434354,
+        "median_seconds": 8.1932,
+        "verdicts": {
+          "complete": 0,
+          "minor": 2,
+          "major": 7
+        }
+      }
+    },
+    "rows": [
+      {
+        "case": "bank-chase",
+        "model": "glm-ocr:latest",
+        "cer": 0.0,
+        "wer": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "fields": {
+          "Opening balance": true,
+          "Deposits": true,
+          "Withdrawal count": true,
+          "Withdrawals": true,
+          "Fees": true,
+          "Closing balance": true
+        },
+        "seconds": 53.4277,
+        "truncated": false,
+        "review": {
+          "verdict": "complete",
+          "note": "All counts and balances match, including 20 withdrawals totaling -95,222,582.20 and one fee of -887.08."
+        }
+      },
+      {
+        "case": "bank-sutton",
+        "model": "glm-ocr:latest",
+        "cer": 0.01775147928994083,
+        "wer": 0.08597285067873303,
+        "precision": 0.9711538461538461,
+        "recall": 0.9140271493212669,
+        "exact": false,
+        "fields": {
+          "Opening balance": true,
+          "Lloyds receipt": true,
+          "Cheque": true,
+          "Chaps fee": true,
+          "Receipt and balance": true,
+          "First debit": true,
+          "Second debit": true,
+          "Final payment": true,
+          "Carried balance": true
+        },
+        "seconds": 13.5413,
+        "truncated": false,
+        "review": {
+          "verdict": "major",
+          "note": "Drops seven credit balance asterisks, including those after 22,644.78 and 111,745.81. Only the final * S remains."
+        }
+      },
+      {
+        "case": "legal-penalties",
+        "model": "glm-ocr:latest",
+        "cer": 0.10552268244575937,
+        "wer": 0.14705882352941177,
+        "precision": 1.0,
+        "recall": 0.8529411764705882,
+        "exact": false,
+        "fields": {
+          "Case number": false,
+          "Filed": false,
+          "Late penalty": true,
+          "First tier": true,
+          "Second tier": true,
+          "Final tier": true,
+          "Interest": true,
+          "Accrual": true,
+          "Accrual end": true
+        },
+        "seconds": 3.4879,
+        "truncated": false,
+        "review": {
+          "verdict": "major",
+          "note": "Omits the entire court filing header, including Document 39-2 and the filing date, and all 15 line numbers."
+        }
+      },
+      {
+        "case": "legal-lease",
+        "model": "glm-ocr:latest",
+        "cer": 0.0017889087656529517,
+        "wer": 0.011764705882352941,
+        "precision": 0.9882352941176471,
+        "recall": 0.9882352941176471,
+        "exact": false,
+        "fields": {
+          "Saturday hours": true,
+          "Guarantor": true,
+          "Retail area": true,
+          "Tax year start": true,
+          "Tax year end": true,
+          "Tax adjustment": true,
+          "Operating share": true,
+          "Office share": true,
+          "Tax share": true
+        },
+        "seconds": 4.7541,
+        "truncated": false,
+        "review": {
+          "verdict": "minor",
+          "note": "Uses straight quotation marks around Retail Space. The 3,839 square feet, section references and three percentages match."
+        }
+      },
+      {
+        "case": "photo-cameron",
+        "model": "glm-ocr:latest",
+        "cer": 0.0,
+        "wer": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "fields": {
+          "Store": true,
+          "Transaction": true,
+          "First item": true,
+          "Voided item": true,
+          "Last item": true,
+          "Subtotal": true,
+          "Sales tax": true,
+          "Total": true,
+          "Change": true
+        },
+        "seconds": 4.1033,
+        "truncated": false,
+        "review": {
+          "verdict": "complete",
+          "note": "Both ** VOIDED ENTRY ** lines, all item codes and prices, 6.9750 % tax rate and 31.53 VISA tender match."
+        }
+      },
+      {
+        "case": "photo-aurich",
+        "model": "glm-ocr:latest",
+        "cer": 0.017857142857142856,
+        "wer": 0.041666666666666664,
+        "precision": 0.971830985915493,
+        "recall": 0.9583333333333334,
+        "exact": false,
+        "fields": {
+          "Branch": true,
+          "Date and time": true,
+          "Unit price": true,
+          "Product code and price": true,
+          "Total due": true,
+          "Reduced VAT": true,
+          "Standard VAT": true,
+          "VAT summary": true,
+          "VAT ID": true
+        },
+        "seconds": 4.1634,
+        "truncated": false,
+        "review": {
+          "verdict": "major",
+          "note": "Omits LIDL and transcribes Schlafover as Schlaover for both 0301558 and 0301438."
+        }
+      },
+      {
+        "case": "photo-scheidegg",
+        "model": "glm-ocr:latest",
+        "cer": 0.0031746031746031746,
+        "wer": 0.02040816326530612,
+        "precision": 0.9795918367346939,
+        "recall": 0.9795918367346939,
+        "exact": false,
+        "fields": {
+          "Restaurant": true,
+          "Bill number": true,
+          "Date and time": true,
+          "Table": true,
+          "Coffee": true,
+          "Main course": true,
+          "Franc total": true,
+          "VAT": true,
+          "Euro equivalent": true
+        },
+        "seconds": 3.0782,
+        "truncated": false,
+        "review": {
+          "verdict": "minor",
+          "note": "Adds one s in Chässspätzli. The dish still corresponds to CHF 18.50, and all other text matches."
+        }
+      },
+      {
+        "case": "purchase-order",
+        "model": "glm-ocr:latest",
+        "cer": 0.04072598494909252,
+        "wer": 0.136,
+        "precision": 0.9393063583815029,
+        "recall": 0.8666666666666667,
+        "exact": false,
+        "fields": {
+          "Purchase order": true,
+          "Vendor ID": true,
+          "Vendor": true,
+          "Date": true,
+          "Payment terms": true,
+          "Labor rate": false,
+          "Pickup rate": false,
+          "Body shop": false,
+          "Approval": true
+        },
+        "seconds": 9.4146,
+        "truncated": false,
+        "review": {
+          "verdict": "major",
+          "note": "Omits Page 3 of 5, the 08/22/2017 print date and three vertical labels. Changes unit price decimal points to commas throughout."
+        }
+      },
+      {
+        "case": "bid-letter",
+        "model": "glm-ocr:latest",
+        "cer": 0.1438415159345392,
+        "wer": 0.14207650273224043,
+        "precision": 1.0,
+        "recall": 0.8579234972677595,
+        "exact": false,
+        "fields": {
+          "Date": true,
+          "Bid numbers": true,
+          "Contracts": true,
+          "Renewal": true,
+          "Annual estimate": true,
+          "Invited": true,
+          "Responded": true,
+          "Vendor": true,
+          "Department": true
+        },
+        "seconds": 4.9515,
+        "truncated": false,
+        "review": {
+          "verdict": "major",
+          "note": "Omits the City of Chattanooga and Mayor Andy Berke letterhead, page number and entire contact footer."
+        }
+      },
+      {
+        "case": "bank-chase",
+        "model": "qwen3-vl:2b-instruct",
+        "cer": 0.0,
+        "wer": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "fields": {
+          "Opening balance": true,
+          "Deposits": true,
+          "Withdrawal count": true,
+          "Withdrawals": true,
+          "Fees": true,
+          "Closing balance": true
+        },
+        "seconds": 8.6211,
+        "truncated": false,
+        "review": {
+          "verdict": "complete",
+          "note": "The split heading, all five rows, both negative signs and the ending count of 45 are preserved."
+        }
+      },
+      {
+        "case": "bank-sutton",
+        "model": "qwen3-vl:2b-instruct",
+        "cer": 0.26373626373626374,
+        "wer": 0.24434389140271492,
+        "precision": 0.8699186991869918,
+        "recall": 0.9683257918552036,
+        "exact": false,
+        "fields": {
+          "Opening balance": false,
+          "Lloyds receipt": true,
+          "Cheque": false,
+          "Chaps fee": false,
+          "Receipt and balance": false,
+          "First debit": false,
+          "Second debit": true,
+          "Final payment": true,
+          "Carried balance": true
+        },
+        "seconds": 8.5843,
+        "truncated": false,
+        "review": {
+          "verdict": "major",
+          "note": "Moves the 602,543.01 receipt to the opening row, assigns 102.50 to LLOYDS CORPORAT and repeats 111,745.81 in blank balance cells."
+        }
+      },
+      {
+        "case": "legal-penalties",
+        "model": "qwen3-vl:2b-instruct",
+        "cer": 1.4299802761341223,
+        "wer": 2.223529411764706,
+        "precision": 0.3413654618473896,
+        "recall": 1.0,
+        "exact": false,
+        "fields": {
+          "Case number": true,
+          "Filed": true,
+          "Late penalty": true,
+          "First tier": true,
+          "Second tier": true,
+          "Final tier": true,
+          "Interest": true,
+          "Accrual": true,
+          "Accrual end": true
+        },
+        "seconds": 16.5037,
+        "truncated": true,
+        "review": {
+          "verdict": "major",
+          "note": "Moves the filing header below the decree, detaches line numbers and invents a sequence from 25 through 351."
+        }
+      },
+      {
+        "case": "legal-lease",
+        "model": "qwen3-vl:2b-instruct",
+        "cer": 0.0008944543828264759,
+        "wer": 0.0058823529411764705,
+        "precision": 0.9941176470588236,
+        "recall": 0.9941176470588236,
+        "exact": false,
+        "fields": {
+          "Saturday hours": true,
+          "Guarantor": true,
+          "Retail area": true,
+          "Tax year start": true,
+          "Tax year end": true,
+          "Tax adjustment": true,
+          "Operating share": true,
+          "Office share": true,
+          "Tax share": true
+        },
+        "seconds": 4.2079,
+        "truncated": false,
+        "review": {
+          "verdict": "minor",
+          "note": "Uses Tenant's with a straight apostrophe. The lease terms, cross-references, dates and percentages match."
+        }
+      },
+      {
+        "case": "photo-cameron",
+        "model": "qwen3-vl:2b-instruct",
+        "cer": 0.00683371298405467,
+        "wer": 0.011764705882352941,
+        "precision": 0.9882352941176471,
+        "recall": 0.9882352941176471,
+        "exact": false,
+        "fields": {
+          "Store": true,
+          "Transaction": true,
+          "First item": true,
+          "Voided item": true,
+          "Last item": true,
+          "Subtotal": true,
+          "Sales tax": true,
+          "Total": true,
+          "Change": true
+        },
+        "seconds": 4.6764,
+        "truncated": false,
+        "review": {
+          "verdict": "minor",
+          "note": "Changes CNUT to Cnut on the 4.28 item. Its code, both void notices and all amounts match."
+        }
+      },
+      {
+        "case": "photo-aurich",
+        "model": "qwen3-vl:2b-instruct",
+        "cer": 0.1096938775510204,
+        "wer": 0.19444444444444445,
+        "precision": 1.0,
+        "recall": 0.9722222222222222,
+        "exact": false,
+        "fields": {
+          "Branch": true,
+          "Date and time": true,
+          "Unit price": true,
+          "Product code and price": true,
+          "Total due": true,
+          "Reduced VAT": false,
+          "Standard VAT": false,
+          "VAT summary": true,
+          "VAT ID": true
+        },
+        "seconds": 4.4988,
+        "truncated": false,
+        "review": {
+          "verdict": "major",
+          "note": "Drops both printed operators in MWST + Netto = Brutto. The tax values remain in column order."
+        }
+      },
+      {
+        "case": "photo-scheidegg",
+        "model": "qwen3-vl:2b-instruct",
+        "cer": 0.02857142857142857,
+        "wer": 0.12244897959183673,
+        "precision": 0.9565217391304348,
+        "recall": 0.8979591836734694,
+        "exact": false,
+        "fields": {
+          "Restaurant": true,
+          "Bill number": true,
+          "Date and time": true,
+          "Table": true,
+          "Coffee": false,
+          "Main course": false,
+          "Franc total": true,
+          "VAT": true,
+          "Euro equivalent": true
+        },
+        "seconds": 3.2579,
+        "truncated": false,
+        "review": {
+          "verdict": "major",
+          "note": "Omits all four à markers that identify prices per item, including the 4.50 unit price for two lattes totaling 9.00."
+        }
+      },
+      {
+        "case": "bid-letter",
+        "model": "qwen3-vl:2b-instruct",
+        "cer": 0.07062876830318691,
+        "wer": 0.09289617486338798,
+        "precision": 1.0,
+        "recall": 0.994535519125683,
+        "exact": false,
+        "fields": {
+          "Date": true,
+          "Bid numbers": true,
+          "Contracts": true,
+          "Renewal": true,
+          "Annual estimate": true,
+          "Invited": true,
+          "Responded": true,
+          "Vendor": true,
+          "Department": true
+        },
+        "seconds": 4.9998,
+        "truncated": false,
+        "review": {
+          "verdict": "major",
+          "note": "Omits the printed page number 1 above the footer. All six vendors are preserved in two columns."
+        }
+      },
+      {
+        "case": "bank-chase",
+        "model": "gemma3:4b",
+        "cer": 0.009302325581395349,
+        "wer": 0.07407407407407407,
+        "precision": 0.9259259259259259,
+        "recall": 0.9259259259259259,
+        "exact": false,
+        "fields": {
+          "Opening balance": true,
+          "Deposits": false,
+          "Withdrawal count": true,
+          "Withdrawals": false,
+          "Fees": true,
+          "Closing balance": true
+        },
+        "seconds": 18.8277,
+        "truncated": false,
+        "review": {
+          "verdict": "minor",
+          "note": "Adds unprinted dollar signs to 95,223,469.28 and -95,222,582.20. Both amounts and their signs are intact."
+        }
+      },
+      {
+        "case": "bank-sutton",
+        "model": "gemma3:4b",
+        "cer": 0.16821639898562976,
+        "wer": 0.16289592760180996,
+        "precision": 0.927536231884058,
+        "recall": 0.8687782805429864,
+        "exact": false,
+        "fields": {
+          "Opening balance": true,
+          "Lloyds receipt": true,
+          "Cheque": true,
+          "Chaps fee": true,
+          "Receipt and balance": false,
+          "First debit": true,
+          "Second debit": true,
+          "Final payment": false,
+          "Carried balance": false
+        },
+        "seconds": 12.9923,
+        "truncated": false,
+        "review": {
+          "verdict": "major",
+          "note": "Changes Honeybourne from 3,105.00 to 13,050.00, invents McCrestream and omits the closing 31,793.07 * S."
+        }
+      },
+      {
+        "case": "legal-penalties",
+        "model": "gemma3:4b",
+        "cer": 0.03648915187376726,
+        "wer": 0.12352941176470589,
+        "precision": 0.8982035928143712,
+        "recall": 0.8823529411764706,
+        "exact": false,
+        "fields": {
+          "Case number": true,
+          "Filed": true,
+          "Late penalty": true,
+          "First tier": true,
+          "Second tier": true,
+          "Final tier": true,
+          "Interest": true,
+          "Accrual": true,
+          "Accrual end": true
+        },
+        "seconds": 7.636,
+        "truncated": false,
+        "review": {
+          "verdict": "major",
+          "note": "Drops paragraph number 23, changes “fails” to “shall fail” and removes “for each Day” from the $1,500 clause."
+        }
+      },
+      {
+        "case": "legal-lease",
+        "model": "gemma3:4b",
+        "cer": 0.01967799642218247,
+        "wer": 0.023529411764705882,
+        "precision": 0.9940119760479041,
+        "recall": 0.9764705882352941,
+        "exact": false,
+        "fields": {
+          "Saturday hours": true,
+          "Guarantor": true,
+          "Retail area": true,
+          "Tax year start": true,
+          "Tax year end": true,
+          "Tax adjustment": true,
+          "Operating share": true,
+          "Office share": true,
+          "Tax share": true
+        },
+        "seconds": 7.7908,
+        "truncated": false,
+        "review": {
+          "verdict": "major",
+          "note": "Drops “three thousand” from the written area and changes the operating charges reference in 1.16 from 5.2(f) to 5.3(c)."
+        }
+      },
+      {
+        "case": "photo-cameron",
+        "model": "gemma3:4b",
+        "cer": 0.2072892938496583,
+        "wer": 0.25882352941176473,
+        "precision": 0.9195402298850575,
+        "recall": 0.9411764705882353,
+        "exact": false,
+        "fields": {
+          "Store": true,
+          "Transaction": true,
+          "First item": true,
+          "Voided item": false,
+          "Last item": false,
+          "Subtotal": true,
+          "Sales tax": true,
+          "Total": true,
+          "Change": true
+        },
+        "seconds": 8.5675,
+        "truncated": false,
+        "review": {
+          "verdict": "major",
+          "note": "Assigns 2.82 to voided QTIPS, shifts subsequent prices, gives QUEST 31.53 instead of 6.96 and loses VISA TEND."
+        }
+      },
+      {
+        "case": "photo-aurich",
+        "model": "gemma3:4b",
+        "cer": 0.288265306122449,
+        "wer": 0.4722222222222222,
+        "precision": 0.9833333333333333,
+        "recall": 0.8194444444444444,
+        "exact": false,
+        "fields": {
+          "Branch": true,
+          "Date and time": true,
+          "Unit price": true,
+          "Product code and price": false,
+          "Total due": false,
+          "Reduced VAT": false,
+          "Standard VAT": false,
+          "VAT summary": true,
+          "VAT ID": true
+        },
+        "seconds": 6.4789,
+        "truncated": false,
+        "review": {
+          "verdict": "major",
+          "note": "Changes LIDL to L&DL and omits the 0,99 A price, both 4,99 B prices and the zu zahlen label."
+        }
+      },
+      {
+        "case": "photo-scheidegg",
+        "model": "gemma3:4b",
+        "cer": 0.12063492063492064,
+        "wer": 0.24489795918367346,
+        "precision": 0.7962962962962963,
+        "recall": 0.8775510204081632,
+        "exact": false,
+        "fields": {
+          "Restaurant": true,
+          "Bill number": false,
+          "Date and time": false,
+          "Table": true,
+          "Coffee": true,
+          "Main course": false,
+          "Franc total": true,
+          "VAT": false,
+          "Euro equivalent": true
+        },
+        "seconds": 5.8544,
+        "truncated": false,
+        "review": {
+          "verdict": "minor",
+          "note": "Spells Rech.Nr. as Rechn. Nr., Schweinschnitzel as Schweinscnitzel and Chässpätzli as Chäspätzli. Items and prices remain identifiable."
+        }
+      },
+      {
+        "case": "purchase-order",
+        "model": "gemma3:4b",
+        "cer": 0.35325365205843295,
+        "wer": 0.45866666666666667,
+        "precision": 0.7435897435897436,
+        "recall": 0.6186666666666667,
+        "exact": false,
+        "fields": {
+          "Purchase order": false,
+          "Vendor ID": false,
+          "Vendor": true,
+          "Date": true,
+          "Payment terms": true,
+          "Labor rate": false,
+          "Pickup rate": true,
+          "Body shop": true,
+          "Approval": false
+        },
+        "seconds": 14.1247,
+        "truncated": false,
+        "review": {
+          "verdict": "major",
+          "note": "Changes order 545253 to 545283 and the labor rate from $85.0000 to $5.0000. Replaces approval terms with invented rejection and cancellation rights."
+        }
+      },
+      {
+        "case": "bid-letter",
+        "model": "gemma3:4b",
+        "cer": 0.0068906115417743325,
+        "wer": 0.02185792349726776,
+        "precision": 0.988950276243094,
+        "recall": 0.9781420765027322,
+        "exact": false,
+        "fields": {
+          "Date": true,
+          "Bid numbers": true,
+          "Contracts": false,
+          "Renewal": true,
+          "Annual estimate": true,
+          "Invited": true,
+          "Responded": true,
+          "Vendor": true,
+          "Department": true
+        },
+        "seconds": 8.1932,
+        "truncated": false,
+        "review": {
+          "verdict": "major",
+          "note": "Changes Ordered Steps Lawncare & More to Ordered Steps Lawcare & More and omits the first (2) and page number 1."
+        }
+      },
+      {
+        "case": "purchase-order",
+        "model": "qwen3-vl:2b-instruct",
+        "error": "Ollama HTTP 500 {\"error\":\"prediction aborted, token repeat limit reached\"}"
+      }
+    ]
+  }
+}

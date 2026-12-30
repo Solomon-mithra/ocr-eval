@@ -1,0 +1,101 @@
+{
+  "reviewer": "Astra 6.3 High",
+  "items": {
+    "5d8a16a3f239aa7d56c2": {
+      "verdict": "complete",
+      "note": "Preserves both dates, the 9 am reopening, the map instructions and Notice BS-284."
+    },
+    "a4cb32209441038f4033": {
+      "verdict": "complete",
+      "note": "Reflows the paragraphs while retaining Monday, 20 April at 9 am and Notice BS-284."
+    },
+    "b9b8f9ff123de9dec697": {
+      "verdict": "complete",
+      "note": "Keeps the garden entrance, desk four, reader card, slip and BS-284 in order."
+    },
+    "323b1deb90fb89de7be7": {
+      "verdict": "major",
+      "note": "Pairs SUBTOTAL with the tax amount 2.02 and leaves the actual subtotal 32.32 above the label."
+    },
+    "56ba62da3295435336a8": {
+      "verdict": "complete",
+      "note": "Keeps all item amounts, BOTTLE CREDIT -0.50, TAX 6.25% 2.02 and TOTAL $34.34."
+    },
+    "bb5c72ad9eda2c571a07": {
+      "verdict": "complete",
+      "note": "Matches each receipt row, including OLIVE OIL 18.80, BOTTLE CREDIT -0.50 and CHANGE 5.66."
+    },
+    "106b396c95478150af96": {
+      "verdict": "complete",
+      "note": "Retains INV-06182, MH-7206, all six line items, the -400.00 deposit and USD 1,452.00 balance."
+    },
+    "904f83120d3bac2df4df": {
+      "verdict": "complete",
+      "note": "Reads the two header blocks by column. Moss Hall and MH-7206 stay together, as do INV-06182 and 26 May 2026. All rows match."
+    },
+    "bae8cb53af08942ed208": {
+      "verdict": "complete",
+      "note": "Keeps all six codes and amounts aligned, including M-604 at 236.80 and M-640 at 154.70, plus the signed deposit."
+    },
+    "39f45347da7c6a5ebeef": {
+      "verdict": "complete",
+      "note": "Preserves 6:17 and continues “tapping came from the trees” across columns. The footer reads VALLEY SERIES / 08."
+    },
+    "48e3987a6beb2926f08a": {
+      "verdict": "major",
+      "note": "Omits OBSERVATORY LETTERS, AUTUMN 2026, The sound of rain and its subtitle."
+    },
+    "9aae0945d33d3a088812": {
+      "verdict": "major",
+      "note": "Skips the left column from “The first drops fell at 6:17.” through “tapping came from the”, leaving “trees.” stranded."
+    },
+    "5a8e9349c7a83af67db9": {
+      "verdict": "complete",
+      "note": "Keeps all five prices with their dishes and descriptions, including Crème brûlée at €6.80."
+    },
+    "9f2cb66eda07f6fe8599": {
+      "verdict": "major",
+      "note": "Changes the fish name in the €21.75 dish from “Sautéed plaice” to “Sautéed plaise”."
+    },
+    "bc3746915b35290568fc": {
+      "verdict": "complete",
+      "note": "Matches Café Églantine and all five entries, including Sautéed plaice at €21.75 and its Béarnaise sauce."
+    },
+    "1e1346109e472de1a22d": {
+      "verdict": "major",
+      "note": "Substitutes zero for the letter O in TI-10O8-B85S, 0OI1-5SZ2-G6Q9 and L0-O1-I7-01."
+    },
+    "217a05982914882b7f3a": {
+      "verdict": "major",
+      "note": "Changes serial 0OI1-5SZ2-G6Q9 to 00I1-5SZ2-G609 and replaces O with zero in the asset ID and gauge."
+    },
+    "773b35aae832f4561acc": {
+      "verdict": "major",
+      "note": "Reads asset segment 10O8 as 1008, serial prefix 0OI1 as 00I1 and gauge segment O1 as 01."
+    },
+    "5ca0ab244e6ff5b370b4": {
+      "verdict": "major",
+      "note": "Reduces the daily cap from £113.70 to £13.70 and drops “within” before “7 working days”."
+    },
+    "ed1c8c91eb612773dcd5": {
+      "verdict": "major",
+      "note": "Omits the studio name LAUREL COURT STUDIOS above the agreement title."
+    },
+    "fa199407148d8b8d5b5d": {
+      "verdict": "complete",
+      "note": "Retains LC-9024, both footnote links, the £113.70 daily cap, clause 4(b) and Revision 3.2."
+    },
+    "059e07ada8db5e3efcae": {
+      "verdict": "major",
+      "note": "Moves the route block below BOX 2 OF 5 and 12.60 KG, then reverses ROUTE and K24."
+    },
+    "8d6cb8380f4d1feadc6d": {
+      "verdict": "minor",
+      "note": "Reads “BOX 2 OF 5” as “BOX 2 0F 5”. The box count, route, weight and tracking ID remain clear."
+    },
+    "8d91aff2479af81070ce": {
+      "verdict": "major",
+      "note": "Starts with the bottom tracking ID, inserts NORTHLINE GROUND between DELIVER TO and LARCH DEPOT, and reverses ROUTE and K24."
+    }
+  }
+}

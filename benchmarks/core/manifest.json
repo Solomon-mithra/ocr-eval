@@ -1,0 +1,119 @@
+[
+  {
+    "id": "notice",
+    "title": "Reading room notice",
+    "challenge": "Transcribe a clean single column with a date and notice number.",
+    "image": "images/notice.png",
+    "reference": "Bracken Street Archive\nReading room notice\n14 April 2026\nThe west reading room will reopen on Monday,\n20 April at 9 am. Please use the garden entrance\nwhile repairs continue on the main stairs.\nCollect reserved maps at desk four. Bring your\nreader card and the slip from your last visit.\nVisitor Services\nNotice BS-284",
+    "fields": {
+      "Archive": "Bracken Street Archive",
+      "Reopening": "20 April at 9 am",
+      "Entrance": "garden entrance",
+      "Pickup": "maps at desk four",
+      "Notice number": "Notice BS-284"
+    }
+  },
+  {
+    "id": "receipt",
+    "title": "Faded market receipt",
+    "challenge": "Recover decimal points and a negative credit from skewed thermal print.",
+    "image": "images/receipt.png",
+    "reference": "PINE & PAIL\n18 ALDER WHARF\n07/18/26 16:08\n2 RYE ROLLS 3.90\n1 FIG JAM 8.05\n3 LEMONS 2.07\n1 OLIVE OIL 18.80\nBOTTLE CREDIT -0.50\nSUBTOTAL 32.32\nTAX 6.25% 2.02\nTOTAL $34.34\nCASH 40.00\nCHANGE 5.66",
+    "fields": {
+      "Oil": "1 OLIVE OIL 18.80",
+      "Credit": "BOTTLE CREDIT -0.50",
+      "Tax": "TAX 6.25% 2.02",
+      "Total": "TOTAL $34.34",
+      "Change": "CHANGE 5.66"
+    }
+  },
+  {
+    "id": "invoice",
+    "title": "Print shop invoice",
+    "challenge": "Keep similar item codes paired with the correct quantities and prices.",
+    "image": "images/invoice.png",
+    "reference": "RIDGE PRINT WORKS INVOICE\nBill to Moss Hall INV-06182\nOrder MH-7206 26 May 2026\nCode Description Qty Unit Amount\nC-073 Field guides 128 8.15 1,043.20\nC-037 Foldout maps 182 1.58 287.56\nM-604 Matte covers 128 1.85 236.80\nM-640 Matte inserts 182 0.85 154.70\nA-106 Wire binding 128 0.58 74.24\nA-160 Proof sets 3 18.50 55.50\nSubtotal 1,852.00\nDeposit -400.00\nBalance due USD 1,452.00",
+    "fields": {
+      "Invoice": "INV-06182",
+      "Guides": "C-073 Field guides 128 8.15 1,043.20",
+      "Inserts": "M-640 Matte inserts 182 0.85 154.70",
+      "Binding": "A-106 Wire binding 128 0.58 74.24",
+      "Deposit": "Deposit -400.00",
+      "Balance": "USD 1,452.00"
+    }
+  },
+  {
+    "id": "columns",
+    "title": "Observatory letters",
+    "challenge": "Follow the story down the left column before continuing at the top right.",
+    "image": "images/columns.png",
+    "reference": "OBSERVATORY LETTERS AUTUMN 2026\nThe sound of rain\nField notes from the upper valley\nBefore sunrise we set three\ntin bowls along the ridge.\nOne sat under a fir tree, one\non bare rock and the last at\nthe edge of a shallow pool.\nThe first drops fell at 6:17.\nWe expected the open bowl\nto ring first. Instead, a soft\ntapping came from the\ntrees. Fog had gathered on\nthe needles overnight and\nnow ran down the branches\nin slow, heavy drops.\nBy seven the rain was so\nloud that we could barely\nhear each other. All three\nbowls held the same depth\nof water by noon.\nVALLEY SERIES / 08",
+    "fields": {
+      "Series": "OBSERVATORY LETTERS",
+      "Location": "edge of a shallow pool.",
+      "Time": "first drops fell at 6:17.",
+      "Column break": "came from the\ntrees.",
+      "Weather": "slow, heavy drops.",
+      "Closing": "of water by noon."
+    }
+  },
+  {
+    "id": "menu",
+    "title": "Winter supper menu",
+    "challenge": "Keep the accents in dish names and the euro sign beside each price.",
+    "image": "images/menu.png",
+    "reference": "Café Églantine\nWINTER SUPPER\nChèvre chaud €8.50\nToasted sourdough, pear and honey\nSautéed plaice €21.75\nBéarnaise sauce and baby potatoes\nWild mushroom pâté €9.25\nWalnut oil and cornichons\nCrème brûlée €6.80\nVanilla custard with orange zest\nCafé noisette €3.40\nEspresso with a dash of milk",
+    "fields": {
+      "Restaurant": "Café Églantine",
+      "Starter": "Chèvre chaud €8.50",
+      "Fish": "Sautéed plaice €21.75",
+      "Sauce": "Béarnaise sauce",
+      "Dessert": "Crème brûlée €6.80",
+      "Coffee": "Café noisette €3.40"
+    }
+  },
+  {
+    "id": "inventory",
+    "title": "Equipment record",
+    "challenge": "Distinguish zero from O, one from I and lowercase l, and five from S.",
+    "image": "images/inventory.png",
+    "reference": "TOOL CRIB\nDigital level\nCALIBRATION RECORD\nAsset ID TI-10O8-B85S\nSerial 0OI1-5SZ2-G6Q9\nFirmware v1.0.7-bI1l\nGauge L0-O1-I7-01\nSeal 8B5S-Z2Q0",
+    "fields": {
+      "Asset": "Asset ID TI-10O8-B85S",
+      "Serial": "Serial 0OI1-5SZ2-G6Q9",
+      "Firmware": "Firmware v1.0.7-bI1l",
+      "Gauge": "Gauge L0-O1-I7-01",
+      "Seal": "Seal 8B5S-Z2Q0"
+    }
+  },
+  {
+    "id": "terms",
+    "title": "Studio hire agreement",
+    "challenge": "Read the small contractual footnotes without losing exceptions or fee limits.",
+    "image": "images/terms.png",
+    "reference": "LAUREL COURT STUDIOS\nStudio hire agreement\nSchedule A / Booking LC-9024\n1. Access\nThe hirer may use Studio 3 on 18 June 2026 from 08:30 to\n17:00. Return both keys to reception before leaving.*\n2. Fees\nThe day rate is £420.00 including equipment. A deposit\nof £105.00 secures the booking. Late fees may apply.**\n* A replacement key costs £16.75 per copy. Report a lost key within 24 hours to avoid a lock change.\n** After a 12-minute grace period, each additional 15 minutes costs £18.95, capped at £113.70 per day.\nThe hirer may dispute charges in writing within 7 working days. Quote clause 4(b) and the booking number.\nRevision 3.2 / Effective 01 May 2026",
+    "fields": {
+      "Booking": "Booking LC-9024",
+      "Deposit": "£105.00",
+      "Key cost": "£16.75 per copy",
+      "Grace period": "12-minute grace period",
+      "Daily limit": "capped at £113.70 per day",
+      "Dispute": "clause 4(b)"
+    }
+  },
+  {
+    "id": "parcel",
+    "title": "Sideways shipping label",
+    "challenge": "Read the label in its upright order despite a clockwise quarter turn.",
+    "image": "images/parcel.png",
+    "reference": "NORTHLINE GROUND\nDELIVER TO\nLARCH DEPOT\nBAY 07 / WEST YARD\n16 TIMBER ROW\nROUTE\nK24\nBOX 2 OF 5 12.60 KG\nNL-7041-3368-52",
+    "fields": {
+      "Depot": "LARCH DEPOT",
+      "Destination": "BAY 07 / WEST YARD",
+      "Route": "K24",
+      "Box": "BOX 2 OF 5",
+      "Weight": "12.60 KG",
+      "Tracking": "NL-7041-3368-52"
+    }
+  }
+]

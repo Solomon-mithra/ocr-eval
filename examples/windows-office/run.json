@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "started": "2026-12-30T13:32:11+00:00",
+  "ollama": "0.40.16",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 6144,
+    "num_predict": 1536
+  },
+  "models": {
+    "glm-ocr:latest": {
+      "digest": "89d735dd9c07791953756edd275e5501464df61288b1cd5486c5c50c8c058b32",
+      "bytes": 2655025740,
+      "quantization": "F16",
+      "parameters": "891.14M",
+      "prompt": "Text Recognition:"
+    },
+    "qwen3-vl:2b-instruct": {
+      "digest": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e",
+      "bytes": 1930568531,
+      "quantization": "Q4_K_M",
+      "parameters": "1.7B",
+      "prompt": "Transcribe every visible word, number and punctuation mark in reading order. Preserve spelling, case, symbols and line breaks. Read columns top to bottom, left to right. For tables, write one row per line with cells separated by spaces. Return only plain text. Do not add Markdown, commentary or corrections."
+    },
+    "gemma3:4b": {
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "bytes": 3350272403,
+      "quantization": "Q4_K_M",
+      "parameters": "3.9B",
+      "prompt": "Transcribe every visible word, number and punctuation mark in reading order. Preserve spelling, case, symbols and line breaks. Read columns top to bottom, left to right. For tables, write one row per line with cells separated by spaces. Return only plain text. Do not add Markdown, commentary or corrections."
+    }
+  },
+  "cases": {
+    "bank-chase": "fc5a30477e0581c51e2518dcc37fa525c5c7db2d6d54cf6e129c497ad5ced9ad",
+    "bank-sutton": "1f96fb2ab2a42b18cd2d9df03f48824b045da4f8f729d2f641fbd5b8a3931a8a",
+    "legal-penalties": "fccdaf7ba9375e484dcb5f4b3a3c125883b1bdb189efe716b1b31e45aceb3a5f",
+    "legal-lease": "0d83066d635745f7db961d100c5182a45a25d2e1094dea198dbd70f9601c8ed9",
+    "photo-cameron": "4be4015608c41822872a4243120a6ebf429c671be3ecd780622fce197c980093",
+    "photo-aurich": "b7df66331de5ef3a5c576d6151105f08c22c278c08be3f91bd12c9cf84e23d29",
+    "photo-scheidegg": "abc644b1a1a3b46d1e42f40287c2296bdabfd5cf998a2dbd213f530d2c6cbd22",
+    "purchase-order": "7fe87abc226321e5023db4a2f627f97d8ad01c0cdf944f0b7b1ff939fddb4c37",
+    "bid-letter": "39d644c02479338cbfb39edc370b3fbbc280952f8159b03d596fbe8c04b500cf"
+  },
+  "rows": [
+    {
+      "model": "glm-ocr:latest",
+      "case": "bank-chase",
+      "text": "CHECKING SUMMARY Chase Platinum Business Checking\nINSTANCES AMOUNT\nBeginning Balance $25,000.00\nDeposits and Additions 24 95,223,469.28\nOther Withdrawals 20 -95,222,582.20\nFees 1 -887.08\nEnding Balance 45 $25,000.00",
+      "seconds": 53.4277,
+      "reason": "stop",
+      "load_ns": 20115625700,
+      "prompt_tokens": 577,
+      "output_tokens": 113
+    },
+    {
+      "model": "glm-ocr:latest",
+      "case": "bank-sutton",
+      "text": "<table border=\"1\"><tr><td>Date</td><td>Details</td><td>Payments</td><td>Receipts</td><td>Balance</td></tr><tr><td>4 MAR 20</td><td>Balance brought forward</td><td></td><td></td><td>22,644.78</td></tr><tr><td>11 MAR 20</td><td>Direct Debit(VIRGIN MEDIA PYMT)</td><td>48.00</td><td></td><td>22,596.78</td></tr><tr><td>17 MAR 20</td><td>Inward Payment LLOYDS CORPORAT</td><td></td><td>602,543.01</td><td>625,139.79</td></tr><tr><td>18 MAR 20</td><td>Cheque 300168</td><td>102.50</td><td></td><td>625,037.29</td></tr><tr><td>23 MAR 20</td><td>Direct Debit(LLOYDS BANK PLC)</td><td>263.48</td><td></td><td>624,773.81</td></tr><tr><td>24 MAR 20</td><td>B/P to: Hope For Sutton</td><td>3,000.00</td><td></td><td></td></tr><tr><td>24 MAR 20</td><td>Chaps Payment LLOYDS BANK PLC</td><td>600,000.00</td><td></td><td></td></tr><tr><td>24 MAR 20</td><td>Chaps Payment Fee</td><td>28.00</td><td></td><td>21,745.81</td></tr><tr><td>26 MAR 20</td><td>B/P to: Age Concern</td><td>10,000.00</td><td></td><td></td></tr><tr><td>26 MAR 20</td><td>Inward Payment CCLA</td><td></td><td>100,000.00</td><td>111,745.81</td></tr><tr><td>31 MAR 20</td><td>Direct Debit(GOCARDLESS)</td><td>389.40</td><td></td><td></td></tr><tr><td>31 MAR 20</td><td>Direct Debit(GOCARDLESS)</td><td>1,363.80</td><td></td><td></td></tr><tr><td>31 MAR 20</td><td>B/P to: Helping Hand</td><td>798.00</td><td></td><td></td></tr><tr><td>31 MAR 20</td><td>B/P to: Kemps Publishing</td><td>358.80</td><td></td><td></td></tr><tr><td>31 MAR 20</td><td>B/P to: Sure PC Help</td><td>264.60</td><td></td><td></td></tr><tr><td>31 MAR 20</td><td>B/P to: VISION ICT</td><td>882.00</td><td></td><td></td></tr><tr><td>31 MAR 20</td><td>B/P to: Eurafe Ltd</td><td>7,200.00</td><td></td><td></td></tr><tr><td>31 MAR 20</td><td>B/P to: Coppice School</td><td>150.00</td><td></td><td></td></tr><tr><td>31 MAR 20</td><td>B/P to: Office Depot</td><td>52.08</td><td></td><td></td></tr><tr><td>31 MAR 20</td><td>B/P to: Midshires</td><td>171.07</td><td></td><td></td></tr><tr><td>31 MAR 20</td><td>B/P to: Honeybourne</td><td>3,105.00</td><td></td><td></td></tr><tr><td>31 MAR 20</td><td>B/P to: Adventure</td><td>630.00</td><td></td><td></td></tr><tr><td>31 MAR 20</td><td>B/P to: BR Graphics</td><td>1,116.00</td><td></td><td></td></tr><tr><td>31 MAR 20</td><td>B/P to: Mainstream</td><td>147.00</td><td></td><td></td></tr><tr><td>31 MAR 20</td><td>B/P to: BCC Gen Fund</td><td>63,324.99</td><td></td><td></td></tr><tr><td></td><td>Balance carried forward, cont. overleaf</td><td></td><td></td><td>31,793.07*S</td></tr></table>",
+      "seconds": 13.5413,
+      "reason": "stop",
+      "load_ns": 56633600,
+      "prompt_tokens": 1466,
+      "output_tokens": 1374
+    },
+    {
+      "model": "glm-ocr:latest",
+      "case": "legal-penalties",
+      "text": "23. Late Payment of Civil Penalty. If Pacific fails to pay the civil penalty, including interest, required to be paid under Section IV of this Decree (Civil Penalty) when due, Pacific shall pay a stipulated penalty of $1,500 per Day for each Day that the payment is late.\n\n24. The following stipulated penalties shall accrue per violation per Day for each violation of the requirements of this Consent Decree:\n\n| Penalty Per Violation Per Day | Period of Noncompliance |\n| :--- | :--- |\n| $500 | 1st through 14th Day |\n| $1,000 | 15th through 30th Day |\n| $2,500 | 31st Day and beyond.\n\n25. Stipulated penalties under this Section shall begin to accrue on the Day after performance is due or on the Day violation occurs, whichever is applicable, and shall continue to accrue until performance is satisfactorily completed or until the violation ceases. Stipulated penalties shall accrue simultaneously for separate violations of this Consent Decree.",
+      "seconds": 3.4879,
+      "reason": "stop",
+      "load_ns": 20626000,
+      "prompt_tokens": 1488,
+      "output_tokens": 246
+    },
+    {
+      "model": "glm-ocr:latest",
+      "case": "legal-lease",
+      "text": "1.12 **Building Hours** or **business hours**: 8:00 a.m. to 7:00 p.m. Monday through Friday (excluding Holidays) and 9:00 a.m. to 1:00 p.m. on Saturday (excluding Holidays).\n\n1.13 **Guarantor(s)**: None.\n\n1.14 **Retail Area**: the area comprised of premises leased or hereafter leased to tenants primarily for retail purposes and any areas of the Building designated solely for the use of retail tenants (collectively, the \"Retail Space\") (presently containing three thousand eight hundred thirty nine (3,839) rentable square feet).\n\n1.15 **Base Year Office Specific Charges**: Office Specific Charges for calendar year 2017, subject to adjustment as provided in Section 5.2(f).\n\n1.16 **Base Year Operating Charges**: Operating Charges for calendar year 2017, subject to adjustment as provided in Section 5.2(f).\n\n1.17 **Base Year Taxes**: Real Estate Taxes for the D.C. Tax Year 2017 (the period beginning on October 1, 2016 and ending on September 30, 2017), subject to adjustment as provided in Section 5.3(c).\n\n1.18 **Tenant’s Proportionate Share**: 20.164% for Operating Charges; 20.563% for Office Specific Charges; and 20.164% for Real Estate Taxes.",
+      "seconds": 4.7541,
+      "reason": "stop",
+      "load_ns": 9902000,
+      "prompt_tokens": 1437,
+      "output_tokens": 362
+    },
+    {
+      "model": "glm-ocr:latest",
+      "case": "photo-cameron",
+      "text": "ST# 00109 OP# 009047 TE# 47 TR# 07721\nSR CRM ONION 851562007050 F 2.83 Y\nKING SIZE 034000004800 F 1.48 R\n** VOIDED ENTRY **\nQTIPS 300 CT 305210179000\nCHOLULA ORI 049733091010 F 2.82 Y\nSBX PPR GR 7 762111466790 F 4.98 R\nTATE GF CNUT 810291001920 F 4.28 R\nNV OH/PB 30C 016000160580 F 6.12 R\n** VOIDED ENTRY **\nSH FN 2CT BK 071641180510\nQUEST 888849007170 F 6.96 Y\n\nSUBTOTAL 29.47\nTAX2 6.9750 % 2.06\nTOTAL 31.53\nVISA TEND 31.53\nCHANGE DUE 0.00",
+      "seconds": 4.1033,
+      "reason": "stop",
+      "load_ns": 135934300,
+      "prompt_tokens": 1134,
+      "output_tokens": 336
+    },
+    {
+      "model": "glm-ocr:latest",
+      "case": "photo-aurich",
+      "text": "Emsstraße 7\n26603 Aurich\nEUR\nDattelcherrytomaten 1,49 A\nGrüne Oliven o. Kern 3,99 A\nErbsen extra fein 0,59 A\nGemüsemais 0,98 A\n2 x 0,49\nMilchbrötchen 0,99 A\nB Schlaover 0301558 4,99 B\nB Schlaover 0301438 4,99 B\nzu zahlen 18,02\nKarte 18,02\nMWST% MWST + Netto = Brutto\nA 7 % 0,53 7,51 8,04\nB 19 % 1,59 8,39 9,98\nSumme 2,12 15,90 18,02\n3746 333443/01 04.05.19 12:00\nUST-ID-NR: DE813388815",
+      "seconds": 4.1634,
+      "reason": "stop",
+      "load_ns": 188789300,
+      "prompt_tokens": 1718,
+      "output_tokens": 273
+    },
+    {
+      "model": "glm-ocr:latest",
+      "case": "photo-scheidegg",
+      "text": "Berghotel\nGrosse Scheidegg\n3818 Grindelwald\nFamilie R.Müller\n\nRech.Nr. 4572 30.07.2007/13:29:17\nBar Tisch 7/01\n\n2xLatte Macchiato à 4.50 CHF 9.00\n1xGloki à 5.00 CHF 5.00\n1xSchweinschnitzel à 22.00 CHF 22.00\n1xChässspätzli à 18.50 CHF 18.50\n\nTotal : CHF 54.50\n\nIncl. 7.6% MwSt 54.50 CHF: 3.85\n\nEntspricht in Euro 36.33 EUR",
+      "seconds": 3.0782,
+      "reason": "stop",
+      "load_ns": 238928900,
+      "prompt_tokens": 1237,
+      "output_tokens": 205
+    },
+    {
+      "model": "glm-ocr:latest",
+      "case": "purchase-order",
+      "text": "Purchase Order\nBLANKET\n\nCity of Chattanooga\n101 East 11th Street, Suite G13\nChattanooga, TN 37402\n\nVendor Number:\nVendor Alternate ID: 83947\n\nLee-Smith Inc\n2600 8th Avenue\nChattanooga, TN 37407\n\nPO Date: 22-AUG-17\nBuyer: Mark McKeel\nFOB: DESTINATION\nTerms: Immediate\n\nPurchase Order Number\n545253\n\nINVOICES: Direct invoices in\nDUPLICATE to the Invoice\naddress shown below.\n\nAccounts Payable Division\nCity of Chattanooga\n101 East 11th Street, Suite 101\nChattanooga, TN 37402\n\nRequestor\nRequisition Number\nBid Number\n\nLine Nbr Item ID - Item Description Quantity Unit Unit Price Total\n1 Net Labor Rate 0.00 Hour $85,0000 $0.00\n10 Electronics Diagnostic Testing 0.00 Each $50,0000 $0.00\n12 Parts (OEM) Required to Perform Repairs; 15 % Markup 0.00 Each $1,0000 $0.00\n14 Diagnostic Time; Two (2) Hour minimum 0.00 Hour $50,0000 $0.00\n15 Mechanic Helper Rate; if applicable 0.00 Hour $45,0000 $0.00\n16 Pickup & Delivery 0.00 Hour $25,0000 $0.00\n17 Body Shop Labor Rate 0.00 Hour $72,0000 $0.00\n18 Shelf Price - Oils & Lubricants; 10 % Markup 0.00 Each $1,0000 $0.00\n19 Brakes, Drums, Rotors & Barking System Components; 10 % Markup 0.00 Each $1,0000 $0.00\n20 Suspension, Steering & Wheels; 15 % Markup 0.00 Each $1,0000 $0.00\n\nNOTICE ******************\n\nThis Purchase Order (\"Agreement\") is a binding agreement between the City of Chattanooga and the Vendor. This Purchase Order shall be governed by the following documents: (1) Purchase Order; (2) City of Chattanooga Purchase Order Standard Terms and Conditions; (3) Vendor's response to the bid or quotation; and (4) terms and conditions set forth in the bid or quotation, each of which is hereby incorporated herein by reference and becomes a part of this Agreement. In the event any conflict of terms arises, the terms controlling the Agreement shall be in the order provided hereinabove. This Purchase Order is valid only when signed or electronically approved by the Finance Officer.\n\nElectronic approval is on record in the purchasing information system which asserts that unencumbered appropriation is available to meet the expenditure covered by this Purchase Order; and further authorizes payment upon proper certification of receipt of goods and/or services.",
+      "seconds": 9.4146,
+      "reason": "stop",
+      "load_ns": 42946600,
+      "prompt_tokens": 2381,
+      "output_tokens": 768
+    },
+    {
+      "model": "glm-ocr:latest",
+      "case": "bid-letter",
+      "text": "July 25, 2018\n\nMr. Justin Holland\nAdministrator, Public Works Department\nCity Wide Services\n1250 Market Street, Suite 2100\nChattanooga, TN 37402\n\nSubject: 171147 / 305149 – Grounds Maintenance for City Right-of-Ways – City Wide Services – Public Works Department\n\nDear Mr. Holland:\n\nCouncil approval is recommended to issue two (2) blanket contracts for Grounds Maintenance for City Right-of-Ways, City Wide Services, Public Works Department. The contracts will be for twelve (12) months with the option to renew for two (2) additional twelve (12) month terms. The estimated annual expenditure for these contracts is $75,000.\n\nThe invitation to bid was sent to twenty-five (25) vendors as well as formally advertised. Bids were received from six (6) vendors shown below. Bids are retained on file in the Purchasing Office for your review upon request.\n\nVendors\nNooga Lawn & Landscape\nOrdered Steps Lawncare & More\nSpecial Touch Lawn Service\nR & A Property Maintenance\nCentury South Inc\nEasy Turf Care",
+      "seconds": 4.9515,
+      "reason": "stop",
+      "load_ns": 52405400,
+      "prompt_tokens": 2381,
+      "output_tokens": 281
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "bank-chase",
+      "text": "CHECKING SUMMARY\nChase Platinum Business Checking\nINSTANCES AMOUNT\nBeginning Balance $25,000.00\nDeposits and Additions 24 95,223,469.28\nOther Withdrawals 20 -95,222,582.20\nFees 1 -887.08\nEnding Balance 45 $25,000.00",
+      "seconds": 8.6211,
+      "reason": "stop",
+      "load_ns": 6501461500,
+      "prompt_tokens": 1122,
+      "output_tokens": 101
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "bank-sutton",
+      "text": "Date Details Payments Receipts Balance\n4 MAR 20 Balance brought forward 48.00 602,543.01 22,644.78 *\n11 MAR 20 Direct Debit (VIRGIN MEDIA PYMT) 48.00 22,596.78 *\n17 MAR 20 Inward Payment LLOYDS CORPORAT 102.50 625,139.79 *\n18 MAR 20 Cheque 300168 263.48 625,037.29 *\n23 MAR 20 Direct Debit (LLOYDS BANK PLC) 3,000.00 624,773.81 *\n24 MAR 20 B/P to: Hope For Sutton 600,000.00 24 MAR 20 Chaps Payment LLOYDS BANK PLC 28.00 21,745.81 *\n24 MAR 20 Chaps Payment Fee 10,000.00 111,745.81 *\n26 MAR 20 B/P to: Age Concern 100,000.00 111,745.81 *\n26 MAR 20 Inward Payment CCLA 389.40 111,745.81 *\n31 MAR 20 Direct Debit (GOCARDLESS) 1,363.80 111,745.81 *\n31 MAR 20 B/P to: Helping Hand 798.00 111,745.81 *\n31 MAR 20 B/P to: Kemps Publishing 358.80 111,745.81 *\n31 MAR 20 B/P to: Sure PC Help 264.60 111,745.81 *\n31 MAR 20 B/P to: VISION ICT 882.00 111,745.81 *\n31 MAR 20 B/P to: Eurafe Ltd 7,200.00 111,745.81 *\n31 MAR 20 B/P to: Coppice School 150.00 111,745.81 *\n31 MAR 20 B/P to: Office Depot 52.08 111,745.81 *\n31 MAR 20 B/P to: Midshires 171.07 111,745.81 *\n31 MAR 20 B/P to: Honeybourne 3,105.00 111,745.81 *\n31 MAR 20 B/P to: Adventure 630.00 111,745.81 *\n31 MAR 20 B/P to: BR Graphics 1,116.00 111,745.81 *\n31 MAR 20 B/P to: Mainstream 147.00 111,745.81 *\n31 MAR 20 B/P to: BCC Gen Fund 63,324.99 31,793.07 * S\nBalance carried forward, cont. overleaf",
+      "seconds": 8.5843,
+      "reason": "stop",
+      "load_ns": 26566500,
+      "prompt_tokens": 1147,
+      "output_tokens": 798
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "legal-penalties",
+      "text": "23. Late Payment of Civil Penalty. If Pacific fails to pay the civil penalty, including interest, required to be paid under Section IV of this Decree (Civil Penalty) when due, Pacific shall pay a stipulated penalty of $1,500 per Day for each Day that the payment is late.\n\n24. The following stipulated penalties shall accrue per violation per Day for each violation of the requirements of this Consent Decree:\n\nPenalty Per Violation Per Day Period of Noncompliance\n$500 1st through 14th Day\n$1,000 15th through 30th Day\n$2,500 31st Day and beyond.\n\n25. Stipulated penalties under this Section shall begin to accrue on the Day after performance is due or on the Day violation occurs, whichever is applicable, and shall continue to accrue until performance is satisfactorily completed or until the violation ceases. Stipulated penalties shall accrue simultaneously for separate violations of this Consent Decree.\n\nCase 2:08-cv-05768-DSF-SS Document 39-2 Filed 01/20/2010 Page 13 of 36\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n100\n101\n102\n103\n104\n105\n106\n107\n108\n109\n110\n111\n112\n113\n114\n115\n116\n117\n118\n119\n120\n121\n122\n123\n124\n125\n126\n127\n128\n129\n130\n131\n132\n133\n134\n135\n136\n137\n138\n139\n140\n141\n142\n143\n144\n145\n146\n147\n148\n149\n150\n151\n152\n153\n154\n155\n156\n157\n158\n159\n160\n161\n162\n163\n164\n165\n166\n167\n168\n169\n170\n171\n172\n173\n174\n175\n176\n177\n178\n179\n180\n181\n182\n183\n184\n185\n186\n187\n188\n189\n190\n191\n192\n193\n194\n195\n196\n197\n198\n199\n200\n201\n202\n203\n204\n205\n206\n207\n208\n209\n210\n211\n212\n213\n214\n215\n216\n217\n218\n219\n220\n221\n222\n223\n224\n225\n226\n227\n228\n229\n230\n231\n232\n233\n234\n235\n236\n237\n238\n239\n240\n241\n242\n243\n244\n245\n246\n247\n248\n249\n250\n251\n252\n253\n254\n255\n256\n257\n258\n259\n260\n261\n262\n263\n264\n265\n266\n267\n268\n269\n270\n271\n272\n273\n274\n275\n276\n277\n278\n279\n280\n281\n282\n283\n284\n285\n286\n287\n288\n289\n290\n291\n292\n293\n294\n295\n296\n297\n298\n299\n300\n301\n302\n303\n304\n305\n306\n307\n308\n309\n310\n311\n312\n313\n314\n315\n316\n317\n318\n319\n320\n321\n322\n323\n324\n325\n326\n327\n328\n329\n330\n331\n332\n333\n334\n335\n336\n337\n338\n339\n340\n341\n342\n343\n344\n345\n346\n347\n348\n349\n350\n351\n35",
+      "seconds": 16.5037,
+      "reason": "length",
+      "load_ns": 14091200,
+      "prompt_tokens": 1192,
+      "output_tokens": 1536
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "legal-lease",
+      "text": "1.12 Building Hours or business hours: 8:00 a.m. to 7:00 p.m. Monday through Friday (excluding Holidays) and 9:00 a.m. to 1:00 p.m. on Saturday (excluding Holidays).\n\n1.13 Guarantor(s): None.\n\n1.14 Retail Area: the area comprised of premises leased or hereafter leased to tenants primarily for retail purposes and any areas of the Building designated solely for the use of retail tenants (collectively, the “Retail Space”) (presently containing three thousand eight hundred thirty nine (3,839) rentable square feet).\n\n1.15 Base Year Office Specific Charges: Office Specific Charges for calendar year 2017, subject to adjustment as provided in Section 5.2(f).\n\n1.16 Base Year Operating Charges: Operating Charges for calendar year 2017, subject to adjustment as provided in Section 5.2(f).\n\n1.17 Base Year Taxes: Real Estate Taxes for the D.C. Tax Year 2017 (the period beginning on October 1, 2016 and ending on September 30, 2017), subject to adjustment as provided in Section 5.3(c).\n\n1.18 Tenant's Proportionate Share: 20.164% for Operating Charges; 20.563% for Office Specific Charges; and 20.164% for Real Estate Taxes.",
+      "seconds": 4.2079,
+      "reason": "stop",
+      "load_ns": 96165700,
+      "prompt_tokens": 1164,
+      "output_tokens": 319
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "photo-cameron",
+      "text": "ST# 00109 OP# 009047 TE# 47 TR# 07721\nSR CRM ONION 851562007050 F 2.83 Y\nKING SIZE 034000004800 F 1.48 R\n** VOIDED ENTRY **\nQTIPS 300 CT 305210179000\nCHOLULA ORI 049733091010 F 2.82 Y\nSBX PPR GR 7 762111466790 F 4.98 R\nTATE GF Cnut 810291001920 F 4.28 R\nNV OH/PB 30C 016000160580 F 6.12 R\n** VOIDED ENTRY **\nSH FN 2CT BK 071641180510\nQUEST 888849007170 F 6.96 Y\nSUBTOTAL 29.47\nTAX2 6.9750 % 2.06\nTOTAL 31.53\nVISA TEND 31.53\nCHANGE DUE 0.00",
+      "seconds": 4.6764,
+      "reason": "stop",
+      "load_ns": 626986300,
+      "prompt_tokens": 1097,
+      "output_tokens": 317
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "photo-aurich",
+      "text": "LIDL\nEmsstraße 7\n26603 Aurich\nEUR\nDattelcherrytomaten\n1,49 A\nGrüne Oliven o. Kern\n3,99 A\nErbsen extra fein\n0,59 A\nGemüsemais\n0,98 A\n2 x\n0,49\nMilchbrötchen\n0,99 A\nB Schlafover 0301558\n4,99 B\nB Schlafover 0301438\n4,99 B\nzu zahlen\n18,02\nKarte\n18,02\nMWST%\nA 7 %\nB 19 %\nMWST\n0,53\n1,59\nNetto\n7,51\n8,39\nBrutto\n8,04\n9,98\nSumme\n2,12\n15,90\n18,02\n3746\n333443/01\n04.05.19 12:00\nUST-ID-NR: DE813388815",
+      "seconds": 4.4988,
+      "reason": "stop",
+      "load_ns": 580026100,
+      "prompt_tokens": 1425,
+      "output_tokens": 267
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "photo-scheidegg",
+      "text": "Berghotel\nGrosse Scheidegg\n3818 Grindelwald\nFamilie R. Müller\n\nRech.Nr. 4572\n30.07.2007/13:29:17\nBar\nTisch 7/01\n\n2xLatte Macchiato 4.50 CHF 9.00\n1xGloki 5.00 CHF 5.00\n1xSchweinschnitzel 22.00 CHF 22.00\n1xChässpätzli 18.50 CHF 18.50\n\nTotal : CHF 54.50\n\nIncl. 7.6% MwSt 54.50 CHF: 3.85\n\nEntspricht in Euro 36.33 EUR",
+      "seconds": 3.2579,
+      "reason": "stop",
+      "load_ns": 314499100,
+      "prompt_tokens": 1126,
+      "output_tokens": 202
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "bid-letter",
+      "text": "City of Chattanooga\nMayor Andy Berke\nJuly 25, 2018\n\nMr. Justin Holland\nAdministrator, Public Works Department\nCity Wide Services\n1250 Market Street, Suite 2100\nChattanooga, TN 37402\n\nSubject: 171147 / 305149 – Grounds Maintenance for City Right-of-Ways – City Wide Services – Public Works Department\n\nDear Mr. Holland:\n\nCouncil approval is recommended to issue two (2) blanket contracts for Grounds Maintenance for City Right-of-Ways, City Wide Services, Public Works Department. The contracts will be for twelve (12) months with the option to renew for two (2) additional twelve (12) month terms. The estimated annual expenditure for these contracts is $75,000.\n\nThe invitation to bid was sent to twenty-five (25) vendors as well as formally advertised. Bids were received from six (6) vendors shown below. Bids are retained on file in the Purchasing Office for your review upon request.\n\nVendors\nNooga Lawn & Landscape           R & A Property Maintenance\nOrdered Steps Lawncare & More     Century South Inc\nSpecial Touch Lawn Service        Easy Turf Care\n\n101 E. 11th Street, Suite G13 • Chattanooga, Tennessee 37402 • Office: (423) 757-5184 • Fax: (423) 643-7244\nwww.chattanooga.gov",
+      "seconds": 4.9998,
+      "reason": "stop",
+      "load_ns": 37003800,
+      "prompt_tokens": 1848,
+      "output_tokens": 332
+    },
+    {
+      "model": "gemma3:4b",
+      "case": "bank-chase",
+      "text": "CHECKING SUMMARY Chase Platinum Business Checking \n\nINSTANCES AMOUNT\nBeginning Balance $25,000.00 \nDeposits and Additions 24 $95,223,469.28 \nOther Withdrawals 20 -$95,222,582.20 \nFees 1 -887.08 \n\nEnding Balance 45 $25,000.00",
+      "seconds": 18.8277,
+      "reason": "stop",
+      "load_ns": 13066995200,
+      "prompt_tokens": 342,
+      "output_tokens": 101
+    },
+    {
+      "model": "gemma3:4b",
+      "case": "bank-sutton",
+      "text": "4 MAR 20 Balance brought forward 22,644.78 *\n11 MAR 20 Direct Debit (VIRGIN MEDIA PYMT 48.00\n17 MAR 20 Inward Payment LLOYDS CORPORAT 602,543.01\n18 MAR 20 Cheque 300168 102.50\n23 MAR 20 Direct Debit (LLOYDS BANK PLC) 263.48\n24 MAR 20 B/P to: Hope For Sutton 3,000.00\n24 MAR 20 Chaps Payment LLOYDS BANK PLC 600,000.00\n24 MAR 20 Chaps Payment Fee 28.00\n26 MAR 20 B/P to: Age Concern 10,000.00\n26 MAR 20 Inward Payment CCLA 100,000.00\n31 MAR 20 Direct Debit (GOCARDLESS) 389.40\n31 MAR 20 Direct Debit (GOCARDLESS) 1,363.80\n31 MAR 20 B/P to: Helping Hand 798.00\n31 MAR 20 B/P to: Kemps Publishing 358.80\n31 MAR 20 B/P to: Sure PC Help 264.60\n31 MAR 20 B/P to: VISION ICT 882.00\n31 MAR 20 B/P to: Eurafe Ltd 7,200.00\n31 MAR 20 B/P to: Coppice School 150.00\n31 MAR 20 B/P to: Office Depot 52.08\n31 MAR 20 B/P to: Midlands 171.07\n31 MAR 20 B/P to: Honeybourne 13,050.00\n31 MAR 20 B/P to: Adventure 630.00\n31 MAR 20 B/P to: BR Graphics 1,116.00\n31 MAR 20 B/P to: McCrestream 1,476.00\n31 MAR 20 B/P to: Mainstreet 26,324.99\n31 MAR 20 B/P to: CC Gen Fund 7,095.00\ncarried forward current, overleaf",
+      "seconds": 12.9923,
+      "reason": "stop",
+      "load_ns": 48514400,
+      "prompt_tokens": 342,
+      "output_tokens": 593
+    },
+    {
+      "model": "gemma3:4b",
+      "case": "legal-penalties",
+      "text": "Case 2:08-cv-05768-DSF-SS Document 39-2 Filed 01/20/2010 Page 13 of 36\n\n1.  Late Payment of Civil Penalty. If Pacific shall fail to pay the civil penalty, \n2.  including interest, required to be paid under Section IV of this Decree (Civil Penalty) \n3.  when due, Pacific shall pay a stipulated penalty of $1,500 per Day that \n4.  the payment is late. \n5.  24. The following stipulated penalties shall accrue per violation per Day for \n6.  each violation of the requirements of this Consent Decree: \n7.  Penalty Per Violation Per Day   Period of Noncompliance \n8.  $500                                 1st through 14th Day \n9.  $1,000                                15th through 30th Day \n10. $2,500                                31st Day and beyond. \n11. 25. Stipulated penalties under this Section shall begin to accrue on the Day \n12. after performance is due or on the Day violation occurs, whichever is applicable, and \n13. shall continue to accrue until performance is satisfactorily completed or until the \n14. violation ceases. Stipulated penalties shall accrue simultaneously for separate \n15. violations of this Consent Decree.",
+      "seconds": 7.636,
+      "reason": "stop",
+      "load_ns": 20863800,
+      "prompt_tokens": 342,
+      "output_tokens": 319
+    },
+    {
+      "model": "gemma3:4b",
+      "case": "legal-lease",
+      "text": "1.12 Building Hours or business hours: 8:00 a.m. to 7:00 p.m. Monday through Friday (excluding Holidays) and 9:00 a.m. to 1:00 p.m. on Saturday (excluding Holidays).\n\n1.13 Guarantor(s): None.\n\n1.14 Retail Area: the area comprised of premises leased or hereafter leased to tenants primarily for retail purposes and any areas of the Building designated solely for the use of retail tenants (collectively, the “Retail Space”) (presently containing eight hundred thirty nine (3,839) rentable square feet).\n\n1.15 Base Office Specific Charges: Office Specific Charges for calendar year 2017, subject to adjustment as provided in Section 5.2(f).\n\n1.16 Base Year Operating Charges: Operating Charges for calendar year 2017, subject to adjustment as provided in Section 5.3(c).\n\n1.17 Base Year Taxes: Real Estate Taxes for the D.C. Tax Year 2017 (the period beginning on October 1, 2016 and ending on September 30, 2017), subject to adjustment as provided in Section 5.3(c).\n\n1.18 Tenant’s Proportionate Share: 20.164% for Operating Charges; 20.563% for Office Specific Charges; and 20.164% for Real Estate Taxes.",
+      "seconds": 7.7908,
+      "reason": "stop",
+      "load_ns": 17052100,
+      "prompt_tokens": 342,
+      "output_tokens": 329
+    },
+    {
+      "model": "gemma3:4b",
+      "case": "photo-cameron",
+      "text": "ST# 00109 OP# 009047 TE# 47 TR# 07721\nSR CRM ONION 851562007050 F 2.83 Y\nKING SIZE 034000004800 F 1.48 R\n**X VOIDED ENTRY** ** 305210179000**\nQTIPS 300 CT 305210179000 F 2.82 Y\nCHOLULA ORI 049733091010 F 4.98 R\nSBX PPR GR 7 762111466790 F 4.28 R\nTATE GF CNUT 810291001920 F 6.12 R\nNV OH/PB 30C 016000160580 F **X VOIDED ENTRY** ** 071641180510**\nJISH FN 2CT BK 071641180510 F 6.96 Y\nQUEST 888849007170 F 31.53\nSUBTOTAL 29.47\nTAX2 6.9750 % 2.06\nTOTAL 31.53\nCHANGE DUE 0.00",
+      "seconds": 8.5675,
+      "reason": "stop",
+      "load_ns": 348604500,
+      "prompt_tokens": 342,
+      "output_tokens": 344
+    },
+    {
+      "model": "gemma3:4b",
+      "case": "photo-aurich",
+      "text": "L&DL\nEmsstraße 7\n26603 Aurich\n\nDattelcherrytomaten\nGrüne Oliven o. Kern\nErbsen extra fein\nGemüsemais\n2 x 0,49\nMilchbrötchen\nB Schlafover 0301558\nB Schlafover 0301438\n\nEUR\n1,49 A\n3,99 A\n0,59 A\n0,98 A\n\n18,02\nKarte\nA 7 % 0,53\nB 19 % 1,59\nNetto = Brutto\n7,51 8,04\n8,39 9,98\nSumme 2,12 15,90 18,02\n\n3746 333443/01 04.05.19 12:00\nUST-ID-NR: DE813388815",
+      "seconds": 6.4789,
+      "reason": "stop",
+      "load_ns": 308382100,
+      "prompt_tokens": 342,
+      "output_tokens": 233
+    },
+    {
+      "model": "gemma3:4b",
+      "case": "photo-scheidegg",
+      "text": "Berghotel\nGrosse Scheidegg\n3818 Grindelwald\nFamilie R. Müller\n\nRechn. Nr. 4572\nBar \nTisch 7/01\n30. 07. 2007/13:29:17\n\n2xLatte Macchiato à 4.50 CHF 9.00\n1xGloki à 5.00 CHF 5.00\n1xSchweinscnitzel à 22.00 CHF 22.00\n1xChäspätzli à 18.50 CHF 18.50\n\nTotal : CHF 54.50\nIncl. 7.6% MwSt 54.50 CHF : 3.85\nEntspricht in Euro 36.33 EUR",
+      "seconds": 5.8544,
+      "reason": "stop",
+      "load_ns": 478139800,
+      "prompt_tokens": 342,
+      "output_tokens": 194
+    },
+    {
+      "model": "gemma3:4b",
+      "case": "purchase-order",
+      "text": "Purchase Order\nBLANKET\nPage 3 of 5\nPrinted: 08/22/2017\n\nCITY OF CHATTANOOGA\n101 East 11th Street, Suite G13\nChattanooga, TN 37402\n\nVendor Number: Vendor Alternate ID: B3947\nLee-Smith Inc\n2600 Smith Avenue\nChattanooga, TN 37407\n\nPO Date: 22-AUG-17\nBuyer: Mark McKeel\nPO: DESTINATION\nTerms: Immediate\n\nPurchase Order Number\n545283\nINVOICES: Direct invoices in\nDUPLICATE to the invoice\naddress shown below.\n\nAccounts Payable Division\nV City of Chattanooga\n101 East 11th Street, Suite 101\nChattanooga, TN 37402\n\nLine Nbr Item I-D Description\n1 Net Labor Rate\nQuantity Unit Unit Price Total\n0.00 Hour $ 5.0000 $ 0.00\n10 Electronics Diagnostic Testing\n0.00 Each $ 50.0000 $ 0.00\n12 PARTS (OEM) Required to Perform Repairs: 15% Markup\n0.00 Each $ 1.0000 $ 0.00\n14 Diagnostic Time, Two (2) Hour minimum\n0.00 Hour $ 50.0000 $ 0.00\n15 Mechanic Helper Rate, if applicable\n0.00 Hour $ 45.0000 $ 0.00\n16 Pickup & Delivery\n0.00 Hour $ 25.0000 $ 0.00\n17 Body Shop Labor Rate\n0.00 Hour $ 72.0000 $ 0.00\n18 Shelf Price & Oils: 10% Markup\n0.00 Each $ 1.0000 $ 0.00\n19 Brakes, Rotors, Drums & Braking System Components: 10% Markup\n0.00 Each $ 1.0000 $ 0.00\n20 Suspension, Steering & Wheels: 15% Markup\n0.00 Each $ 1.0000 $ 0.00\n\nNOTICE\nThe Purchase Order is a binding agreement between the City of Chattanooga and Lee-Smith Inc. for the purchase of goods. The City reserves the right to reject any or all bids or proposals, to waive any informalities or irregularities in the bidding process, and to accept the lowest bid or proposal in its sole judgment. The City’s Purchase Order Standard Terms and Conditions (V) govern. Vendor’s compliance with these terms and conditions is essential to the fulfillment of the purchase order. The City reserves the right to cancel this purchase order if the Vendor fails to comply with these terms and conditions.",
+      "seconds": 14.1247,
+      "reason": "stop",
+      "load_ns": 69383700,
+      "prompt_tokens": 342,
+      "output_tokens": 646
+    },
+    {
+      "model": "gemma3:4b",
+      "case": "bid-letter",
+      "text": "City of Chattanooga\nMayor Andy Berke\n\nJuly 25, 2018\n\nMr. Justin Holland\nAdministrator, Public Works Department\nCity Wide Services\n1250 Market Street, Suite 2100\nChattanooga, TN 37402\n\nSubject: 171147 / 305149 – Grounds Maintenance for City Right-of-Ways – City\nWide Services – Public Works Department\n\nDear Mr. Holland:\n\nCouncil approval is recommended to issue two blanket contracts for Grounds\nMaintenance for City Right-of-Ways, City Wide Services, Public Works\nDepartment. The contracts will be for twelve (12) months with the option to renew\nfor two (2) additional twelve (12) month terms. The estimated annual expenditure\nfor these contracts is $75,000.\n\nThe invitation to bid was sent to twenty-five (25) vendors as well as formally\nadvertised. Bids were received from six (6) vendors shown below. Bids are retained\non file in the Purchasing Office for your review upon request.\n\nVendors\nNooga Lawn & Landscape\nOrdered Steps Lawcare & More\nSpecial Touch Lawn Service\nR & A Property Maintenance\nCentury South Inc\nEasy Turf Care\n\n101 E. 11th Street, Suite G13 • Chattanooga, Tennessee 37402 • Office: (423) 757-5184 • Fax (423) 643-7244\nwww.chattanooga.gov",
+      "seconds": 8.1932,
+      "reason": "stop",
+      "load_ns": 79556600,
+      "prompt_tokens": 342,
+      "output_tokens": 339
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "purchase-order",
+      "error": "Ollama HTTP 500 {\"error\":\"prediction aborted, token repeat limit reached\"}"
+    }
+  ],
+  "resumptions": [
+    {
+      "started": "2026-12-30T13:36:28+00:00",
+      "after_rows": 27
+    }
+  ],
+  "previous_failures": [
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "purchase-order",
+      "error": "Ollama HTTP 500 {\"error\":\"prediction aborted, token repeat limit reached\"}"
+    }
+  ],
+  "environment": "Office documents · Windows · RTX 3050 6 GB"
+}

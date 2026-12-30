@@ -1,0 +1,188 @@
+[
+  {
+    "id": "bank-chase",
+    "title": "Chase checking summary",
+    "challenge": "Two columns pair transaction counts with signed amounts. The opening and closing balances are identical.",
+    "image": "images/bank-chase.png",
+    "reference": "CHECKING SUMMARY Chase Platinum Business Checking\nINSTANCES AMOUNT\nBeginning Balance $25,000.00\nDeposits and Additions 24 95,223,469.28\nOther Withdrawals 20 -95,222,582.20\nFees 1 -887.08\nEnding Balance 45 $25,000.00",
+    "fields": {
+      "Opening balance": "Beginning Balance $25,000.00",
+      "Deposits": "Deposits and Additions 24 95,223,469.28",
+      "Withdrawal count": "Other Withdrawals 20",
+      "Withdrawals": "-95,222,582.20",
+      "Fees": "Fees 1 -887.08",
+      "Closing balance": "Ending Balance 45 $25,000.00"
+    },
+    "source": "https://www.brightonco.gov/AgendaCenter/ViewFile/Agenda/_02262026-2034",
+    "kind": "scan",
+    "provenance": "Lochbuie Municipal Sewer Board, Colorado, 26 February 2026 meeting packet hosted by the City of Brighton, PDF page 19. Town of Lochbuie Chase statement, January 2026. Full-page raster in the PDF. Checking summary only. pdftoppm -f 19 -l 19 -singlefile -r 192 -png -x 60 -y 716 -W 1416 -H 303 brighton.pdf bank-chase"
+  },
+  {
+    "id": "bank-sutton",
+    "title": "Unity bank transactions",
+    "challenge": "The five-column table has blank cells, two debits to the same payee and truncated descriptions. Balances appear only on some rows.",
+    "image": "images/bank-sutton.png",
+    "reference": "Date Details Payments Receipts Balance\n4 MAR 20 Balance brought forward 22,644.78 *\n11 MAR 20 Direct Debit (VIRGIN MEDIA PYMT 48.00 22,596.78 *\n17 MAR 20 Inward Payment LLOYDS CORPORAT 602,543.01 625,139.79 *\n18 MAR 20 Cheque 300168 102.50 625,037.29 *\n23 MAR 20 Direct Debit (LLOYDS BANK PLC) 263.48 624,773.81 *\n24 MAR 20 B/P to: Hope For Sutton 3,000.00\n24 MAR 20 Chaps Payment LLOYDS BANK PLC 600,000.00\n24 MAR 20 Chaps Payment Fee 28.00 21,745.81 *\n26 MAR 20 B/P to: Age Concern 10,000.00\n26 MAR 20 Inward Payment CCLA 100,000.00 111,745.81 *\n31 MAR 20 Direct Debit (GOCARDLESS) 389.40\n31 MAR 20 Direct Debit (GOCARDLESS) 1,363.80\n31 MAR 20 B/P to: Helping Hand 798.00\n31 MAR 20 B/P to: Kemps Publishing 358.80\n31 MAR 20 B/P to: Sure PC Help 264.60\n31 MAR 20 B/P to: VISION ICT 882.00\n31 MAR 20 B/P to: Eurafe Ltd 7,200.00\n31 MAR 20 B/P to: Coppice School 150.00\n31 MAR 20 B/P to: Office Depot 52.08\n31 MAR 20 B/P to: Midshires 171.07\n31 MAR 20 B/P to: Honeybourne 3,105.00\n31 MAR 20 B/P to: Adventure 630.00\n31 MAR 20 B/P to: BR Graphics 1,116.00\n31 MAR 20 B/P to: Mainstream 147.00\n31 MAR 20 B/P to: BCC Gen Fund 63,324.99\nBalance carried forward, cont. overleaf 31,793.07 * S",
+    "fields": {
+      "Opening balance": "4 MAR 20 Balance brought forward 22,644.78",
+      "Lloyds receipt": "602,543.01",
+      "Cheque": "18 MAR 20 Cheque 300168 102.50",
+      "Chaps fee": "24 MAR 20 Chaps Payment Fee 28.00",
+      "Receipt and balance": "CCLA 100,000.00 111,745.81",
+      "First debit": "(GOCARDLESS) 389.40",
+      "Second debit": "(GOCARDLESS) 1,363.80",
+      "Final payment": "BCC Gen Fund 63,324.99",
+      "Carried balance": "31,793.07"
+    },
+    "source": "https://www.suttoncoldfieldtowncouncil.gov.uk/wp-content/uploads/2019/12/Jan-Mar-Reconciliations.pdf",
+    "kind": "digital",
+    "provenance": "Sutton Coldfield Town Council, January to March reconciliations, PDF page 32. Unity Trust Bank statement 060, 31 March 2020, first page. Transaction table only. pdftoppm -f 32 -l 32 -singlefile -r 168 -png -x 0 -y 1021 -W 1389 -H 802 sutton.pdf bank-sutton"
+  },
+  {
+    "id": "legal-penalties",
+    "title": "Consent decree penalties",
+    "challenge": "Read the court filing stamp, numbered lines and three daily penalty tiers in order.",
+    "image": "images/legal-penalties.png",
+    "reference": "Case 2:08-cv-05768-DSF-SS Document 39-2 Filed 01/20/2010 Page 13 of 36\n1 23. Late Payment of Civil Penalty. If Pacific fails to pay the civil penalty,\n2 including interest, required to be paid under Section IV of this Decree (Civil Penalty)\n3 when due, Pacific shall pay a stipulated penalty of $1,500 per Day for each Day that\n4 the payment is late.\n5 24. The following stipulated penalties shall accrue per violation per Day for\n6 each violation of the requirements of this Consent Decree:\n7 Penalty Per Violation Per Day Period of Noncompliance\n8 $500 1st through 14th Day\n9 $1,000 15th through 30th Day\n10 $2,500 31st Day and beyond.\n11 25. Stipulated penalties under this Section shall begin to accrue on the Day\n12 after performance is due or on the Day violation occurs, whichever is applicable, and\n13 shall continue to accrue until performance is satisfactorily completed or until the\n14 violation ceases. Stipulated penalties shall accrue simultaneously for separate\n15 violations of this Consent Decree.",
+    "fields": {
+      "Case number": "2:08-cv-05768-DSF-SS",
+      "Filed": "01/20/2010",
+      "Late penalty": "$1,500 per Day",
+      "First tier": "$500 1st through 14th Day",
+      "Second tier": "$1,000 15th through 30th Day",
+      "Final tier": "$2,500 31st Day and beyond",
+      "Interest": "including interest",
+      "Accrual": "accrue simultaneously",
+      "Accrual end": "until performance is satisfactorily completed"
+    },
+    "source": "https://www.epa.gov/sites/default/files/2013-09/documents/pacificpipeline-cd.pdf",
+    "kind": "scan",
+    "provenance": "US EPA, United States v. Pacific Pipeline Systems, LLC, consent decree, PDF page 13, paragraphs 23 to 25. Poppler pdftoppm -f 13 -l 13 -singlefile -png -r 150 -x 0 -y 0 -W 1275 -H 894."
+  },
+  {
+    "id": "legal-lease",
+    "title": "Office lease terms",
+    "challenge": "Keep the holiday exception, tax dates, section references and similar expense percentages distinct.",
+    "image": "images/legal-lease.png",
+    "reference": "1.12 Building Hours or business hours: 8:00 a.m. to 7:00 p.m. Monday through\nFriday (excluding Holidays) and 9:00 a.m. to 1:00 p.m. on Saturday (excluding Holidays).\n1.13 Guarantor(s): None.\n1.14 Retail Area: the area comprised of premises leased or hereafter leased to tenants\nprimarily for retail purposes and any areas of the Building designated solely for the use of retail\ntenants (collectively, the “Retail Space”) (presently containing three thousand eight hundred\nthirty nine (3,839) rentable square feet).\n1.15 Base Year Office Specific Charges: Office Specific Charges for calendar year\n2017, subject to adjustment as provided in Section 5.2(f).\n1.16 Base Year Operating Charges: Operating Charges for calendar year 2017,\nsubject to adjustment as provided in Section 5.2(f).\n1.17 Base Year Taxes: Real Estate Taxes for the D.C. Tax Year 2017 (the period\nbeginning on October 1, 2016 and ending on September 30, 2017), subject to adjustment as\nprovided in Section 5.3(c).\n1.18 Tenant’s Proportionate Share: 20.164% for Operating Charges; 20.563% for\nOffice Specific Charges; and 20.164% for Real Estate Taxes.",
+    "fields": {
+      "Saturday hours": "9:00 a.m. to 1:00 p.m. on Saturday (excluding Holidays)",
+      "Guarantor": "Guarantor(s): None",
+      "Retail area": "(3,839) rentable square feet",
+      "Tax year start": "October 1, 2016",
+      "Tax year end": "September 30, 2017",
+      "Tax adjustment": "Section 5.3(c)",
+      "Operating share": "20.164% for Operating Charges",
+      "Office share": "20.563%",
+      "Tax share": "20.164% for Real Estate Taxes"
+    },
+    "source": "https://file.lacounty.gov/SDSInter/bos/supdocs/105347.pdf",
+    "kind": "scan",
+    "provenance": "Los Angeles County Board of Supervisors records, National Association of Counties office lease, PDF page 27 (lease page 3), sections 1.12 to 1.18. Poppler pdftoppm -f 27 -l 27 -singlefile -png -r 160 -x 0 -y 0 -W 1360 -H 817."
+  },
+  {
+    "id": "photo-cameron",
+    "title": "Crumpled Walmart receipt",
+    "challenge": "Creases and reverse-side print overlap item codes, two voided entries and the sales tax line.",
+    "image": "images/photo-cameron.png",
+    "reference": "ST# 00109 OP# 009047 TE# 47 TR# 07721\nSR CRM ONION 851562007050 F 2.83 Y\nKING SIZE 034000004800 F 1.48 R\n** VOIDED ENTRY **\nQTIPS 300 CT 305210179000\nCHOLULA ORI 049733091010 F 2.82 Y\nSBX PPR GR 7 762111466790 F 4.98 R\nTATE GF CNUT 810291001920 F 4.28 R\nNV OH/PB 30C 016000160580 F 6.12 R\n** VOIDED ENTRY **\nSH FN 2CT BK 071641180510\nQUEST 888849007170 F 6.96 Y\nSUBTOTAL 29.47\nTAX2 6.9750 % 2.06\nTOTAL 31.53\nVISA TEND 31.53\nCHANGE DUE 0.00",
+    "fields": {
+      "Store": "ST# 00109",
+      "Transaction": "TR# 07721",
+      "First item": "SR CRM ONION 851562007050 F 2.83 Y",
+      "Voided item": "** VOIDED ENTRY **\nQTIPS 300 CT 305210179000",
+      "Last item": "QUEST 888849007170 F 6.96 Y",
+      "Subtotal": "SUBTOTAL 29.47",
+      "Sales tax": "TAX2 6.9750 % 2.06",
+      "Total": "TOTAL 31.53",
+      "Change": "CHANGE DUE 0.00"
+    },
+    "source": "https://commons.wikimedia.org/wiki/File:Walmart_Food_Receipt_11_Sep_2021.jpeg",
+    "kind": "photo",
+    "provenance": "Cryptogoth, Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Rotated 90° clockwise for orientation, then 3.4° clockwise. Cropped to the transaction header through change due and resized to 1200 × 732 PNG. Excludes mirrored bleed-through."
+  },
+  {
+    "id": "photo-aurich",
+    "title": "Lidl receipt with two VAT rates",
+    "challenge": "Dim light and perspective make the decimal commas and two VAT rows harder to align with their totals.",
+    "image": "images/photo-aurich.png",
+    "reference": "LIDL\nEmsstraße 7\n26603 Aurich\nEUR\nDattelcherrytomaten 1,49 A\nGrüne Oliven o. Kern 3,99 A\nErbsen extra fein 0,59 A\nGemüsemais 0,98 A\n2 x 0,49\nMilchbrötchen 0,99 A\nB Schlafover 0301558 4,99 B\nB Schlafover 0301438 4,99 B\nzu zahlen 18,02\nKarte 18,02\nMWST% MWST + Netto = Brutto\nA 7 % 0,53 7,51 8,04\nB 19 % 1,59 8,39 9,98\nSumme 2,12 15,90 18,02\n3746 333443/01 04.05.19 12:00\nUST-ID-NR: DE813388815",
+    "fields": {
+      "Branch": "26603 Aurich",
+      "Date and time": "04.05.19 12:00",
+      "Unit price": "2 x 0,49",
+      "Product code and price": "0301438 4,99 B",
+      "Total due": "zu zahlen 18,02",
+      "Reduced VAT": "A 7 % 0,53 7,51 8,04",
+      "Standard VAT": "B 19 % 1,59 8,39 9,98",
+      "VAT summary": "Summe 2,12 15,90 18,02",
+      "VAT ID": "DE813388815"
+    },
+    "source": "https://commons.wikimedia.org/wiki/File:Lidl_Emsstra%C3%9Fe_receipt,_Aurich_(2019)_01.jpg",
+    "kind": "photo",
+    "provenance": "Donald Trung Quoc Don, Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Cropped to the store heading through VAT ID and resized to 1048 × 1300 PNG. Excludes divider lines and barcode bars."
+  },
+  {
+    "id": "photo-scheidegg",
+    "title": "Swiss restaurant bill",
+    "challenge": "Small accented type and tightly spaced price columns distinguish unit prices from line totals and the Swiss franc total from its euro equivalent.",
+    "image": "images/photo-scheidegg.png",
+    "reference": "Berghotel\nGrosse Scheidegg\n3818 Grindelwald\nFamilie R.Müller\nRech.Nr. 4572 30.07.2007/13:29:17\nBar Tisch 7/01\n2xLatte Macchiato à 4.50 CHF 9.00\n1xGloki à 5.00 CHF 5.00\n1xSchweinschnitzel à 22.00 CHF 22.00\n1xChässpätzli à 18.50 CHF 18.50\nTotal : CHF 54.50\nIncl. 7.6% MwSt 54.50 CHF: 3.85\nEntspricht in Euro 36.33 EUR",
+    "fields": {
+      "Restaurant": "Grosse Scheidegg",
+      "Bill number": "Rech.Nr. 4572",
+      "Date and time": "30.07.2007/13:29:17",
+      "Table": "Tisch 7/01",
+      "Coffee": "2xLatte Macchiato à 4.50 CHF 9.00",
+      "Main course": "1xSchweinschnitzel à 22.00 CHF 22.00",
+      "Franc total": "Total : CHF 54.50",
+      "VAT": "7.6% MwSt 54.50 CHF: 3.85",
+      "Euro equivalent": "36.33 EUR"
+    },
+    "source": "https://commons.wikimedia.org/wiki/File:ReceiptSwiss.jpg",
+    "kind": "photo",
+    "provenance": "Audrius Meskauskas (Audriusa), Wikimedia Commons, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Cropped to the restaurant heading through the euro equivalent and resized to 1024 × 912 PNG. Excludes the divider line."
+  },
+  {
+    "id": "purchase-order",
+    "title": "Blanket purchase order",
+    "image": "images/purchase-order.png",
+    "challenge": "Read the vendor panels, four-decimal labor rates and fine print. The item description actually says “Barking”.",
+    "reference": "Purchase Order\nBLANKET\nPage 3 of 5\nPrinted: 08/22/2017\nCity of Chattanooga\n101 East 11th Street, Suite G13\nChattanooga, TN 37402\nVENDOR\nVendor Number:\nVendor Alternate ID: 83947\nLee-Smith Inc\n2600 8th Avenue\nChattanooga, TN 37407\nPO Date: 22-AUG-17\nBuyer: Mark McKeel\nFOB: DESTINATION\nTerms: Immediate\nPurchase Order Number\n545253\nINVOICES: Direct invoices in\nDUPLICATE to the Invoice\naddress shown below.\nSHIP TO\nINVOICE\nAccounts Payable Division\nCity of Chattanooga\n101 East 11th Street, Suite 101\nChattanooga, TN 37402\nRequestor Requisition Number Bid Number\nLine Nbr Item ID - Item Description Quantity Unit Unit Price Total\n1 Net Labor Rate 0.00 Hour $ 85.0000 $ 0.00\n10 Electronics Diagnostic Testing 0.00 Each $ 50.0000 $ 0.00\n12 Parts (OEM) Required to Perform Repairs; 15 % Markup 0.00 Each $ 1.0000 $ 0.00\n14 Diagnostic Time; Two (2) Hour minimum 0.00 Hour $ 50.0000 $ 0.00\n15 Mechanic Helper Rate; if applicable 0.00 Hour $ 45.0000 $ 0.00\n16 Pickup & Delivery 0.00 Hour $ 25.0000 $ 0.00\n17 Body Shop Labor Rate 0.00 Hour $ 72.0000 $ 0.00\n18 Shelf Price - Oils & Lubricants; 10 % Markup 0.00 Each $ 1.0000 $ 0.00\n19 Brakes, Drums, Rotors & Barking System Components; 10 % Markup 0.00 Each $ 1.0000 $ 0.00\n20 Suspension, Steering & Wheels; 15 % Markup 0.00 Each $ 1.0000 $ 0.00\nNOTICE\nThis Purchase Order (\"Agreement\") is a binding agreement between the City of Chattanooga and the Vendor. This Purchase Order shall be governed by the following documents: (1) Purchase Order; (2)\nCity of Chattanooga Purchase Order Standard Terms and Conditions; (3) Vendor's response to the bid or quotation; and (4) terms and conditions set forth in the bid or quotation, each of which is hereby\nincorporated herein by reference and becomes a part of this Agreement. In the event any conflict of terms arises, the terms controlling the Agreement shall be in the order provided hereinabove. This\nPurchase Order is valid only when signed or electronically approved by the Finance Officer.\nElectronic approval is on record in the purchasing information system which asserts that unencumbered appropriation is available to meet the expenditure covered by this Purchase Order; and further\nauthorizes payment upon proper certification of receipt of goods and/or services.",
+    "fields": {
+      "Purchase order": "545253",
+      "Vendor ID": "83947",
+      "Vendor": "Lee-Smith Inc",
+      "Date": "22-AUG-17",
+      "Payment terms": "Terms: Immediate",
+      "Labor rate": "85.0000",
+      "Pickup rate": "25.0000",
+      "Body shop": "72.0000",
+      "Approval": "signed or electronically approved by the Finance Officer"
+    },
+    "source": "https://chattanooga.gov/sites/default/files/resources/07-31-18-20Revised-20Council-20Agenda.pdf#page=30",
+    "kind": "scan",
+    "provenance": "City of Chattanooga, 31 July 2018 revised council agenda, PDF page 30. Full page rendered with pdftoppm -scale-to 1550. Decorative seal and divider rules excluded from transcription."
+  },
+  {
+    "id": "bid-letter",
+    "title": "Contract approval letter",
+    "image": "images/bid-letter.png",
+    "challenge": "Read a two-column vendor list, renewal periods, a contract reference and the annual estimate.",
+    "reference": "City of Chattanooga\nMayor Andy Berke\nJuly 25, 2018\nMr. Justin Holland\nAdministrator, Public Works Department\nCity Wide Services\n1250 Market Street, Suite 2100\nChattanooga, TN 37402\nSubject: 171147 / 305149 – Grounds Maintenance for City Right-of-Ways – City\nWide Services – Public Works Department\nDear Mr. Holland:\nCouncil approval is recommended to issue two (2) blanket contracts for Grounds\nMaintenance for City Right-of-Ways, City Wide Services, Public Works\nDepartment. The contracts will be for twelve (12) months with the option to renew\nfor two (2) additional twelve (12) month terms. The estimated annual expenditure\nfor these contracts is $75,000.\nThe invitation to bid was sent to twenty-five (25) vendors as well as formally\nadvertised. Bids were received from six (6) vendors shown below. Bids are retained\non file in the Purchasing Office for your review upon request.\nVendors\nNooga Lawn & Landscape\nOrdered Steps Lawncare & More\nSpecial Touch Lawn Service\nR & A Property Maintenance\nCentury South Inc\nEasy Turf Care\n1\n101 E. 11th Street, Suite G13 • Chattanooga, Tennessee 37402 • Office: (423) 757-5184 • Fax: (423) 643-7244\nwww.chattanooga.gov",
+    "fields": {
+      "Date": "July 25, 2018",
+      "Bid numbers": "171147 / 305149",
+      "Contracts": "two (2) blanket contracts",
+      "Renewal": "two (2) additional twelve (12) month terms",
+      "Annual estimate": "$75,000",
+      "Invited": "twenty-five (25) vendors",
+      "Responded": "six (6) vendors",
+      "Vendor": "R & A Property Maintenance",
+      "Department": "Public Works Department\nCity Wide Services"
+    },
+    "source": "https://chattanooga.gov/sites/default/files/resources/07-31-18-20Revised-20Council-20Agenda.pdf#page=32",
+    "kind": "scan",
+    "provenance": "City of Chattanooga, 31 July 2018 revised council agenda, PDF page 32. Full page rendered with pdftoppm -scale-to 1550. Decorative seal and divider rules excluded from transcription."
+  }
+]

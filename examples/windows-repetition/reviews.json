@@ -1,0 +1,9 @@
+{
+  "reviewer": "Astra 6.3 High",
+  "items": {
+    "6318979e8aac061e7a38": {
+      "verdict": "major",
+      "note": "The candidate omits all 15 margin line numbers and their links to the corresponding text. The penalty amounts and periods match."
+    }
+  }
+}

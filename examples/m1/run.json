@@ -1,0 +1,293 @@
+{
+  "schema": 1,
+  "started": "2026-12-29T15:45:06+00:00",
+  "ollama": "0.40.26",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "models": {
+    "glm-ocr:latest": {
+      "digest": "89d735dd9c07791953756edd275e5501464df61288b1cd5486c5c50c8c058b32",
+      "bytes": 2655025740,
+      "quantization": "F16",
+      "parameters": "891.14M",
+      "prompt": "Text Recognition:"
+    },
+    "qwen3-vl:2b-instruct": {
+      "digest": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e",
+      "bytes": 1930568531,
+      "quantization": "Q4_K_M",
+      "parameters": "1.7B",
+      "prompt": "Transcribe every visible word, number and punctuation mark in reading order. Preserve spelling, case, symbols and line breaks. Read columns top to bottom, left to right. For tables, write one row per line with cells separated by spaces. Return only plain text. Do not add Markdown, commentary or corrections."
+    },
+    "gemma3:4b": {
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "bytes": 3350272403,
+      "quantization": "Q4_K_M",
+      "parameters": "3.9B",
+      "prompt": "Transcribe every visible word, number and punctuation mark in reading order. Preserve spelling, case, symbols and line breaks. Read columns top to bottom, left to right. For tables, write one row per line with cells separated by spaces. Return only plain text. Do not add Markdown, commentary or corrections."
+    }
+  },
+  "cases": {
+    "notice": "8785676e811eb300ff3262a3948d7967bc7f0896e1d4a4085df355e56d13a809",
+    "receipt": "8c0ffc1d254ad34d7f9e796bcd12b6500b7c4ea427b80a778bab768d26a43503",
+    "invoice": "92dfbe012d4984ae509fb4388d67a7fd7e9e37897eba6c1f1c6d39f543fb3d76",
+    "columns": "17d45d001c1c6fa264676fb768a82f8917634589d3b5b76562414f9f47cafe90",
+    "menu": "7bbe1a25afc6f4e339505acec75834833a26603051c0df380cde1781aaf1b210",
+    "inventory": "b6eb58822644c4108f3917ca34ebc5f514a254e5e01d40449b6da6f7b4e560f8",
+    "terms": "0c1a6b4a109856adfd3eff568a4cb6ad6462db081da9f85df80334151eae21ed",
+    "parcel": "ad71acc86c4c7a92c903fdd2b0671b3952f920997d56990d35a412d66156bc0b"
+  },
+  "rows": [
+    {
+      "model": "glm-ocr:latest",
+      "case": "notice",
+      "text": "Bracken Street Archive\n\nReading room notice\n14 April 2026\n\nThe west reading room will reopen on Monday,\n20 April at 9 am. Please use the garden entrance\nwhile repairs continue on the main stairs.\n\nCollect reserved maps at desk four. Bring your\nreader card and the slip from your last visit.\n\nVisitor Services\n\nNotice BS-284",
+      "seconds": 15.7272,
+      "reason": "stop",
+      "load_ns": 4243296458,
+      "prompt_tokens": 1072,
+      "output_tokens": 82
+    },
+    {
+      "model": "glm-ocr:latest",
+      "case": "receipt",
+      "text": "PINE & PAIL\n18 ALDER WHARF\n07/18/26 16:08\n\n2 RYE ROLLS 3.90\n1 FIG JAM 8.05\n3 LEMONS 2.07\n1 OLIVE OIL 18.80\nBOTTLE CREDIT -0.50\n\nSUBTOTAL 32.32\nTAX 6.25% 2.02\n\nTOTAL $34.34\nCASH 40.00\n\nCHANGE 5.66",
+      "seconds": 14.8854,
+      "reason": "stop",
+      "load_ns": 112428125,
+      "prompt_tokens": 1080,
+      "output_tokens": 140
+    },
+    {
+      "model": "glm-ocr:latest",
+      "case": "invoice",
+      "text": "RIDGE PRINT WORKS\nINVOICE\n\nBill to Moss Hall\nINV-06182\nOrder MH-7206\n26 May 2026\n\nCode Description Qty Unit Amount\nC-073 Field guides 128 8.15 1,043.20\nC-037 Foldout maps 182 1.58 287.56\nM-604 Matte covers 128 1.85 236.80\nM-640 Matte inserts 182 0.85 154.70\nA-106 Wire binding 128 0.58 74.24\nA-160 Proof sets 3 18.50 55.50\n\nSubtotal 1,852.00\nDeposit -400.00\n\nBalance due USD 1,452.00",
+      "seconds": 16.781,
+      "reason": "stop",
+      "load_ns": 34570542,
+      "prompt_tokens": 1136,
+      "output_tokens": 238
+    },
+    {
+      "model": "glm-ocr:latest",
+      "case": "columns",
+      "text": "Before sunrise we set three tin bowls along the ridge.\nOne sat under a fir tree, one on bare rock and the last at the edge of a shallow pool.\n\nThe first drops fell at 6:17.\nWe expected the open bowl to ring first. Instead, a soft tapping came from the trees. Fog had gathered on the needles overnight and now ran down the branches in slow, heavy drops.\n\nBy seven the rain was so loud that we could barely hear each other. All three bowls held the same depth of water by noon.\n\nVALLEY SERIES / 08",
+      "seconds": 11.5531,
+      "reason": "stop",
+      "load_ns": 229139333,
+      "prompt_tokens": 1168,
+      "output_tokens": 127
+    },
+    {
+      "model": "glm-ocr:latest",
+      "case": "menu",
+      "text": "Café Églantine\nWINTER SUPPER\n\nChèvre chaud €8.50\nToasted sourdough, pear and honey\n\nSautéed plaice €21.75\nBéarnaise sauce and baby potatoes\n\nWild mushroom pâté €9.25\nWalnut oil and cornichons\n\nCrème brûlée €6.80\nVanilla custard with orange zest\n\nCafé noisette €3.40\nEspresso with a dash of milk",
+      "seconds": 11.2431,
+      "reason": "stop",
+      "load_ns": 68288458,
+      "prompt_tokens": 1089,
+      "output_tokens": 123
+    },
+    {
+      "model": "glm-ocr:latest",
+      "case": "inventory",
+      "text": "TOOL CRIB\n\nDigital level\nCALIBRATION RECORD\n\nAsset ID TI-1008-B85S\nSerial 00I1-5SZ2-G6Q9\nFirmware v1.0.7-bI1l\nGauge L0-01-I7-01\nSeal 8B5S-Z2Q0",
+      "seconds": 7.9903,
+      "reason": "stop",
+      "load_ns": 63727084,
+      "prompt_tokens": 880,
+      "output_tokens": 83
+    },
+    {
+      "model": "glm-ocr:latest",
+      "case": "terms",
+      "text": "Studio hire agreement\nSchedule A / Booking LC-9024\n\n1. Access\nThe hirer may use Studio 3 on 18 June 2026 from 08:30 to 17:00. Return both keys to reception before leaving.*\n\n2. Fees\nThe day rate is £420.00 including equipment. A deposit of £105.00 secures the booking. Late fees may apply.**\n\n* A replacement key costs £16.75 per copy. Report a lost key within 24 hours to avoid a lock change.\n** After a 12-minute grace period, each additional 15 minutes costs £18.95, capped at £113.70 per day.\nThe hirer may dispute charges in writing within 7 working days. Quote clause 4(b) and the booking number.\n\nRevision 3.2 / Effective 01 May 2026",
+      "seconds": 15.3114,
+      "reason": "stop",
+      "load_ns": 27237000,
+      "prompt_tokens": 1105,
+      "output_tokens": 215
+    },
+    {
+      "model": "glm-ocr:latest",
+      "case": "parcel",
+      "text": "NORTHLINE\nGROUND\nDELIVER TO\nLARCH DEPOT\nBAY 07 / WEST YARD\n16 TIMBER ROW\nROUTE\nK24\nBOX 2 0F 5\n12.60 KG\nNL-7041-3368-52",
+      "seconds": 9.8002,
+      "reason": "stop",
+      "load_ns": 355433792,
+      "prompt_tokens": 961,
+      "output_tokens": 77
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "notice",
+      "text": "Bracken Street Archive\nReading room notice\n14 April 2026\nThe west reading room will reopen on Monday, 20 April at 9 am. Please use the garden entrance while repairs continue on the main stairs.\nCollect reserved maps at desk four. Bring your reader card and the slip from your last visit.\nVisitor Services\nNotice BS-284",
+      "seconds": 18.9283,
+      "reason": "stop",
+      "load_ns": 5442163583,
+      "prompt_tokens": 1128,
+      "output_tokens": 80
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "receipt",
+      "text": "PINE & PAIL\n18 ALDER WHARF\n07/18/26 16:08\n\n2 RYE ROLLS        3.90\n1 FIG JAM          8.05\n3 LEMONS           2.07\n1 OLIVE OIL       18.80\nBOTTLE CREDIT    -0.50\n\nSUBTOTAL          32.32\nTAX 6.25%        2.02\n\nTOTAL             $34.34\nCASH              40.00\nCHANGE            5.66",
+      "seconds": 17.6347,
+      "reason": "stop",
+      "load_ns": 83856667,
+      "prompt_tokens": 1136,
+      "output_tokens": 142
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "invoice",
+      "text": "RIDGE PRINT WORKS\nINVOICE\nBill to Moss Hall\nOrder MH-7206\nINV-06182\n26 May 2026\n\nCode Description Qty Unit Amount\nC-073 Field guides 128 8.15 1,043.20\nC-037 Foldout maps 182 1.58 287.56\nM-604 Matte covers 128 1.85 236.80\nM-640 Matte inserts 182 0.85 154.70\nA-106 Wire binding 128 0.58 74.24\nA-160 Proof sets 3 18.50 55.50\n\nSubtotal 1,852.00\nDeposit -400.00\n\nBalance due USD 1,452.00",
+      "seconds": 19.6854,
+      "reason": "stop",
+      "load_ns": 52290666,
+      "prompt_tokens": 1126,
+      "output_tokens": 223
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "columns",
+      "text": "OBSERVATORY LETTERS\nAUTUMN 2026\nThe sound of rain\nField notes from the upper valley\nBefore sunrise we set three tin bowls along the ridge. One sat under a fir tree, one on bare rock and the last at the edge of a shallow pool.\ntrees. Fog had gathered on the needles overnight and now ran down the branches in slow, heavy drops.\nBy seven the rain was so loud that we could barely hear each other. All three bowls held the same depth of water by noon.\nVALLEY SERIES / 08",
+      "seconds": 15.7726,
+      "reason": "stop",
+      "load_ns": 134511875,
+      "prompt_tokens": 1126,
+      "output_tokens": 117
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "menu",
+      "text": "Café Églantine\nWINTER SUPPER\n\nChèvre chaud\n€8.50\nToasted sourdough, pear and honey\n\nSautéed plaice\n€21.75\nBéarnaise sauce and baby potatoes\n\nWild mushroom pâté\n€9.25\nWalnut oil and cornichons\n\nCrème brûlée\n€6.80\nVanilla custard with orange zest\n\nCafé noisette\n€3.40\nEspresso with a dash of milk",
+      "seconds": 14.5891,
+      "reason": "stop",
+      "load_ns": 84656500,
+      "prompt_tokens": 1116,
+      "output_tokens": 116
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "inventory",
+      "text": "TOOL CRIB\nDigital level\nCALIBRATION RECORD\nAsset ID  TI-1008-B85S\nSerial  00I1-5SZ2-G6Q9\nFirmware  v1.0.7-bI1l\nGauge  L0-01-I7-01\nSeal  8B5S-Z2Q0",
+      "seconds": 15.6695,
+      "reason": "stop",
+      "load_ns": 49632459,
+      "prompt_tokens": 1152,
+      "output_tokens": 84
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "terms",
+      "text": "LAUREL COURT STUDIOS\nStudio hire agreement\nSchedule A / Booking LC-9024\n\n1. Access\nThe hirer may use Studio 3 on 18 June 2026 from 08:30 to 17:00. Return both keys to reception before leaving.*\n\n2. Fees\nThe day rate is £420.00 including equipment. A deposit of £105.00 secures the booking. Late fees may apply.**\n\n* A replacement key costs £16.75 per copy. Report a lost key within 24 hours to avoid a lock change.\n** After a 12-minute grace period, each additional 15 minutes costs £18.95, capped at £113.70 per day.\nThe hirer may dispute charges in writing within 7 working days. Quote clause 4(b) and the booking number.\n\nRevision 3.2 / Effective 01 May 2026",
+      "seconds": 21.8596,
+      "reason": "stop",
+      "load_ns": 96234958,
+      "prompt_tokens": 1128,
+      "output_tokens": 215
+    },
+    {
+      "model": "qwen3-vl:2b-instruct",
+      "case": "parcel",
+      "text": "NORTHLINE\nGROUND\nDELIVER TO\nLARCH DEPOT\nBAY 07 / WEST YARD\n16 TIMBER ROW\nBOX 2 OF 5\n12.60 KG\nK24\nROUTE\nNL-7041-3368-52",
+      "seconds": 13.6932,
+      "reason": "stop",
+      "load_ns": 115711916,
+      "prompt_tokens": 1145,
+      "output_tokens": 68
+    },
+    {
+      "model": "gemma3:4b",
+      "case": "notice",
+      "text": "Bracken Street Archive\n\nReading room notice\n14 April 2026\n\nThe west reading room will reopen on Monday, 20 April at 9 am. Please use the garden entrance while repairs continue on the main stairs.\n\nCollect reserved maps at desk four. Bring your reader card and the slip from your last visit.\n\nVisitor Services\n\nNotice BS-284",
+      "seconds": 42.9441,
+      "reason": "stop",
+      "load_ns": 9614655875,
+      "prompt_tokens": 342,
+      "output_tokens": 80
+    },
+    {
+      "model": "gemma3:4b",
+      "case": "receipt",
+      "text": "PINE & PAIL\n18 ALDER WHARF\n07/18/26 16:08\n2 RYE ROLLS 3.90\n1 FIG JAM 8.05\n3 LEMONS 2.07\n18.80\n1 OLIVE OIL\n-0.50\nBOTTLE CREDIT\n32.32\nSUBTOTAL 2.02\nTAX 6.25%\nTOTAL $34.34\nCASH 40.00\nCHANGE 5.66",
+      "seconds": 35.3876,
+      "reason": "stop",
+      "load_ns": 1033168042,
+      "prompt_tokens": 342,
+      "output_tokens": 126
+    },
+    {
+      "model": "gemma3:4b",
+      "case": "invoice",
+      "text": "RIDGE PRINT WORKS INVOICE\nBill to Moss Hall\nINV-06182\nOrder MH-7206\n26 May 2026\n\nCode Description Qty Unit Amount\nC-073 Field guides 128 8.15 1,043.20\nC-037 Foldout maps 182 1.58 287.56\nM-604 Matte covers 128 1.85 236.80\nM-640 Matte inserts 182 0.85 154.70\nA-106 Wire binding 128 0.58 74.24\nA-160 Proof sets 3 18.50 55.50\n\nSubtotal 1,852.00\nDeposit -400.00\nBalance due USD 1,452.00",
+      "seconds": 53.4937,
+      "reason": "stop",
+      "load_ns": 721777958,
+      "prompt_tokens": 342,
+      "output_tokens": 223
+    },
+    {
+      "model": "gemma3:4b",
+      "case": "columns",
+      "text": "OBSERVATORY LETTERS AUTUMN 2026\nThe sound of rain\nField notes from the upper valley\n\nBefore sunrise we set three\ntin bowls along the ridge.\nOne sat under a fir tree, one\non bare rock and the last at\nthe edge of a shallow pool.\n\nThe first drops fell at 6:17.\nWe expected the open bowl\nto ring first. Instead, a soft\ntapping came from the \n\ntrees. Fog had gathered on\nthe needles overnight and\nnow ran down the branches\nin slow, heavy drops.\n\nBy seven the rain was so\nloud that we could barely\nhear each other. All three\nbowls held the same depth\nof water by noon.\n\nVALLEY SERIES / 08",
+      "seconds": 50.1216,
+      "reason": "stop",
+      "load_ns": 279888375,
+      "prompt_tokens": 342,
+      "output_tokens": 161
+    },
+    {
+      "model": "gemma3:4b",
+      "case": "menu",
+      "text": "Café Églantine\nWINTER SUPPER\n\nChèvre chaud\n€8.50\nToasted sourdough, pear and honey\n\nSautéed plaise\n€21.75\nBéarnaise sauce and baby potatoes\n\nWild mushroom pâté\n€9.25\nWalnut oil and cornichons\n\nCrème brûlée\n€6.80\nVanilla custard with orange zest\n\nCafé noisette\n€3.40\nEspresso with a dash of milk",
+      "seconds": 35.8312,
+      "reason": "stop",
+      "load_ns": 1035031334,
+      "prompt_tokens": 342,
+      "output_tokens": 106
+    },
+    {
+      "model": "gemma3:4b",
+      "case": "inventory",
+      "text": "TOOL CRIB \nDigital level\nCALIBRATION RECORD\nAsset ID TI-1008-B85S\nSerial 00I1-5SZ2-G609\nFirmware v1.0.7-bI1l\nGauge L0-01-I7-01\nSeal 8B5S-Z2Q0",
+      "seconds": 29.0957,
+      "reason": "stop",
+      "load_ns": 587572083,
+      "prompt_tokens": 342,
+      "output_tokens": 82
+    },
+    {
+      "model": "gemma3:4b",
+      "case": "terms",
+      "text": "LAUREL COURT STUDIOS\nStudio hire agreement\nSchedule A / Booking LC-9024\n\n1. Access\nThe hirer may use Studio 3 on 18 June 2026 from 08:30 to 17:00. Return both keys to reception before leaving.*\n\n2. Fees\nThe day rate is £420.00 including equipment. A deposit of £105.00 secures the booking. Late fees may apply.**\n\n* A replacement key costs £16.75 per copy. Report a lost key within 24 hours to avoid a lock change.\n** After a 12-minute grace period, each additional 15 minutes costs £18.95, capped at £13.70 per day. The hirer may dispute charges in writing 7 working days. Quote clause 4(b) and the booking number.\n\nRevision 3.2 / Effective 01 May 2026",
+      "seconds": 96.2193,
+      "reason": "stop",
+      "load_ns": 29922910166,
+      "prompt_tokens": 342,
+      "output_tokens": 215
+    },
+    {
+      "model": "gemma3:4b",
+      "case": "parcel",
+      "text": "NL-7041-3368-52\nBOX 2 OF 5\n12.60 KG\nDELIVER TO\nNORTHLINE\nGROUND\nLARCH DEPOT\nBAY 07 / WEST YARD\n16 TIMBER ROW\nK24\nROUTE",
+      "seconds": 44.1608,
+      "reason": "stop",
+      "load_ns": 2117377333,
+      "prompt_tokens": 342,
+      "output_tokens": 64
+    }
+  ],
+  "resumptions": [
+    {
+      "started": "2026-12-30T13:11:34+00:00",
+      "after_rows": 22
+    }
+  ],
+  "environment": "Synthetic controls · Mac · M1 8 GB"
+}

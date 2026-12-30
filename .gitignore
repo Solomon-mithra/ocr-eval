@@ -1,0 +1,18 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local experiments and downloaded runtimes
+.local/
+runs/
+examples/*/report.html
+.DS_Store
+.pytest_cache/
+.ruff_cache/
